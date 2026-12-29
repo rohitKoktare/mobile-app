@@ -33,7 +33,7 @@ begin
       json_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true), now(), now(), now()
   from auth.users u where u.id in (owner_user, staff_user);
 
-  insert into public.businesses (id, name) values (biz, 'Demo Mobiles');
+  insert into public.businesses (id, name, gstin) values (biz, 'Demo Mobiles', '27AAAAA0000A1Z5'); -- made-up demo GSTIN
   insert into public.shops (id, business_id, name, invoice_code) values
     (shop1, biz, 'Shop 1', 'S1'), (shop2, biz, 'Shop 2', 'S2');
   insert into public.staff (id, business_id, user_id, role, shop_id, name, phone) values
@@ -71,7 +71,7 @@ begin
     if i = 1 then
       insert into public.sales (business_id, shop_id, customer_id, invoice_number, financial_year, sequence,
           sold_by, taxable_paise, cgst_paise, sgst_paise, total_paise)
-        values (biz, shop1, cust, 'S1-' || fy || '-0001', fy, 1, staff_id, 4088984, 368008, 368008, 4825000)
+        values (biz, shop1, cust, 'S1/' || substring(fy from 3) || '/0001', fy, 1, staff_id, 4088984, 368008, 368008, 4825000)
         returning id into bill;
       insert into public.sale_items (business_id, sale_id, product_id, unit_id, description, hsn, quantity,
           unit_price_paise, gst_rate_bp, taxable_paise, tax_paise, total_paise)

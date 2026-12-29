@@ -15,8 +15,8 @@ Laptop dashboard: reports, label printing, staff.
 ## Structure
 - `apps/mobile`: Expo app (read its AGENTS.md before touching Expo APIs)
 - `apps/dashboard`: React + Vite dashboard (not created yet)
-- `packages/shared`: database types, money, phone numbers, English/Marathi text. GST calculation and message
-  templates go here too when they are built.
+- `packages/shared`: database types, money, GST totals, WhatsApp message text, phone numbers, English/Marathi
+  text. Imports between files that the tests load need the `.ts` ending.
 - `supabase/migrations`: database. `supabase/seed.sql`: demo shop for local use. `supabase/tests`: access tests.
 - `designs/`: pictures of approved screens. `MOBILE-DESIGN.md`: design decisions.
 
@@ -34,8 +34,14 @@ Laptop dashboard: reports, label printing, staff.
 - Phones are tracked one by one by IMEI (two IMEIs for dual SIM). Accessories are tracked by quantity.
 - Every record has `business_id`; shop records also have `shop_id`. Enforce with row-level security.
 - The app can only read tables. Every screen that saves gets its own database function.
+- Staff add stock without any cost. The bill then waits (`purchases.total_paise` is null) until the owner enters it.
+- Vendor cost is for one piece, before GST on a GST bill. Accessories without a maker's barcode get our own code (`A-0001`).
+- Saves carry an id made on the phone, so a repeat after a lost connection is saved once.
 - Staff log in with a mobile number, stored as `<number>@login.invalid`. Nobody can sign up by themselves.
 - A sale (stock, IMEI, payment, due, invoice number) is one database function: all or nothing.
+- GST is worked out per line: CGST = SGST = half, rounded. `create_sale` and `saleTotals` must stay the same.
+- Taking a payment (`take_payment`) is one function: money in and a balance-lowering due, together.
+  It credits the shop given, or (owner, all shops) the shop the customer owes the most.
 - WhatsApp is tap-to-send with a `wa.me` link. Promotions only with recorded consent.
 
 ## App rules

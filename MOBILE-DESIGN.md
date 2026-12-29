@@ -18,13 +18,56 @@ src/app/
     index        Home
     stock        Stock         push stock/[id]
     customers    Customers     push customers/[id]
-    money        Money         push vendors/[id], expenses, cash-closing (milestone 3)
-  account                      sheet from the shop name: change shop, sign out
-  new-bill                     full screen (camera), confirms before discarding
-  add-stock                    full screen (camera), confirms before discarding
+    money        Money         vendor dues now; push vendors/[id]; expenses, cash-closing (milestone 3)
+  account                      sheet from the shop name: change shop, sign out, settings (owner)
+  new-bill/                    full screen, confirms before discarding: bill (camera), find, line
+  bills/                       bills list and one bill (WhatsApp, owner cancel); opened from Home
+  customers/[id]               a customer: balance, history, Remind and Take payment
+  customers/pay                take a payment towards udhaar
+  vendors/[id]                 a vendor: balance, bills and payments, Pay vendor (owner only)
+  vendors/pay                  pay a vendor towards what is owed
+  add-stock/                   full screen, confirms before discarding: vendor, find (camera), item, imei (camera)
+  purchase-costs/              owner fills in the cost of bills staff added; opened from Home
+  settings/                    owner only: business name + GSTIN; push settings/shop (one shop's details)
 entry points: New bill and Add stock from Home; shop, sign out and language from the Home header
 android back: normal, except the two confirmations above
 ```
+
+## New bill
+One screen, top to bottom: camera, items, Add by name, bill type, customer mobile, Cash / UPI / Card (each
+with Rest to fill what is left), Pending. The total and the main button stay at the bottom. Customer and
+payment boxes appear once something is on the bill.
+Staff may change a line's price on a simple bill but not on a GST invoice; the owner may change both.
+
+## Customers
+The tab lists everyone, those who owe money first, with the amount in red. A customer's screen shows the
+balance, how old the oldest due is, a history of bills and payments, and two actions: Remind (WhatsApp)
+and Take payment. Taking a payment records money in and lowers the balance.
+
+## Stock
+The tab lists every product with how many the shop in view holds now (all shops added up for the owner in
+all-shops view), the price, and where the rest is ("Shop 2 has 8"). The count turns red with "running low"
+at or below the product's limit, or "out of stock" at zero. Search matches a name, our SKU, a scanned
+barcode or an IMEI; the blue button opens the camera to scan into the search. All / Phones / Accessories
+filters the list. A product's screen shows the stock in each shop, the details (price, GST, HSN, code,
+barcode, limit), the IMEIs of phones in stock, and recent movements. The last cost shows for the owner
+only. The screen is read-only; stock changes through Add stock and sales.
+
+## Money
+Top, for everyone: a cash summary with a Today / This month toggle — sold (with the bill count), cash in,
+UPI and card in, and (owner only) money paid out to vendors, all for the shop in view.
+Below, owner only: vendors and what the shop owes them, those owed most first, amount in red; search by name
+or number. A vendor's screen shows the balance, how old the oldest due is, a history of costed bills (with
+what is still owed on each) and payments, and a Pay vendor action. Paying records money out and lowers the
+balance; cash / UPI / bank. A bill whose cost the owner has not entered yet is not in the history; it waits
+on the "Cost not entered" screen until costed. Expenses and the daily cash close come later (milestone 3).
+
+## Settings (owner only)
+Reached from the account sheet (the shop-name button on Home); staff never see the entry. One screen,
+"Business & shops": the business name and GSTIN up top, with a save and a "Saved" note on success — the
+GSTIN is checked for the 15-character format before saving and is only needed for GST invoices. Below,
+a list of the shops; each opens a "Shop details" screen for its name, address and phone. The invoice
+code is shown there but locked, with a note that it is fixed once bills are made.
 
 ## Colour
 | Use | Light | Dark |
