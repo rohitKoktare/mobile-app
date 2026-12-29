@@ -1,5 +1,6 @@
 import { formatRupees } from '@shop/shared';
-import { StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { useLanguage } from '@/providers/language';
@@ -18,7 +19,17 @@ export function SoldToday({ summary }: { summary: HomeSummary }) {
 
   return (
     <View>
-      <AppText color="textMuted">{t('home.soldToday')}</AppText>
+      <View style={styles.heading}>
+        <AppText color="textMuted">{t('home.soldToday')}</AppText>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/bills')}
+          style={({ pressed }) => [styles.see, pressed && styles.pressed]}>
+          <AppText variant="label" color="primary">
+            {t('bills.see')}
+          </AppText>
+        </Pressable>
+      </View>
       <AppText variant="hero" numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3} style={styles.number}>
         {formatRupees(summary.soldPaise)}
       </AppText>
@@ -55,6 +66,9 @@ export function SoldToday({ summary }: { summary: HomeSummary }) {
 }
 
 const styles = StyleSheet.create({
+  heading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.m },
+  see: { minHeight: 48, justifyContent: 'center', paddingLeft: space.l },
+  pressed: { opacity: 0.6 },
   number: { fontVariant: ['tabular-nums'] },
   bar: { flexDirection: 'row', gap: 2, height: 14, marginTop: space.s, borderRadius: radius.bar, overflow: 'hidden' },
   piece: { flexBasis: 0, minWidth: 4 },

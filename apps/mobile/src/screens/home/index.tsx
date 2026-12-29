@@ -131,6 +131,14 @@ function Rows({ summary }: { summary: HomeSummary }) {
         hint={t('home.runningLowHint')}
         value={count(summary.lowStock, 'items')}
       />
+      {summary.costsWaiting !== null && summary.costsWaiting > 0 && (
+        <SummaryRow
+          title={t('home.costsWaiting')}
+          hint={t('home.costsWaitingHint')}
+          value={count(summary.costsWaiting, 'bills')}
+          onPress={() => router.push('/purchase-costs')}
+        />
+      )}
     </View>
   );
 }

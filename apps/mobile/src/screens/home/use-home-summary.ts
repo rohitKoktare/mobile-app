@@ -14,6 +14,8 @@ export type HomeSummary = {
   vendorsOwedPaise: number | null;
   vendorsOwed: number | null;
   lowStock: number;
+  /** Bills staff added that still need a cost. Null for staff. */
+  costsWaiting: number | null;
 };
 
 export function useHomeSummary(shopId: string | null, ready: boolean) {
