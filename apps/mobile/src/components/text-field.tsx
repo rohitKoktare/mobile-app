@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type Ref } from 'react';
-import { StyleSheet, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
+import { Platform, StyleSheet, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { radius, space, type, useColors } from '@/theme';
@@ -34,7 +34,7 @@ export function TextField({ label, error, before, after, style, onFocus, onBlur,
             setFocused(false);
             onBlur?.(event);
           }}
-          style={[styles.input, { color: colors.text }, style]}
+          style={[styles.input, Platform.OS === 'web' && styles.noOutline, { color: colors.text }, style]}
         />
         {after}
       </View>
@@ -57,6 +57,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.s,
   },
-  // The box shows focus, so the browser's own outline is not needed.
-  input: { ...type.row, lineHeight: undefined, flex: 1, minHeight: 52, paddingVertical: space.s, outlineWidth: 0 },
+  input: { ...type.row, lineHeight: undefined, flex: 1, minWidth: 0, minHeight: 52, paddingVertical: space.s },
+  // The box itself shows focus. React Native's types leave out 'none', which browsers need.
+  noOutline: { outlineStyle: 'none' as 'solid' },
 });

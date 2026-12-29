@@ -4,7 +4,7 @@ import { createContext, use, useState, type PropsWithChildren } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/providers/session';
 
-type Member = { name: string; role: 'owner' | 'staff'; shops: { id: string; name: string }[] };
+type Member = { businessId: string; name: string; role: 'owner' | 'staff'; shops: { id: string; name: string }[] };
 
 type ShopValue = {
   /** undefined while loading, null when this login is not linked to a business. */
@@ -22,11 +22,12 @@ const all = 'all';
 
 async function loadMember(userId: string): Promise<Member | null> {
   const [staff, shops] = await Promise.all([
-    supabase.from('staff').select('name, role').eq('user_id', userId).eq('active', true).maybeSingle().throwOnError(),
+    supabase.from('staff').select('business_id, name, role').eq('user_id', userId).eq('active', true).maybeSingle().throwOnError(),
     supabase.from('shops').select('id, name').eq('active', true).order('name').throwOnError(),
   ]);
   if (!staff.data || shops.data.length === 0) return null;
-  return { ...staff.data, shops: shops.data };
+  const { business_id: businessId, name, role } = staff.data;
+  return { businessId, name, role, shops: shops.data };
 }
 
 export function ShopProvider({ children }: PropsWithChildren) {

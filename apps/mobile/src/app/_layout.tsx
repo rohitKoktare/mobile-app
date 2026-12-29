@@ -80,6 +80,17 @@ function Screens() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="new-bill" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="add-stock" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="bills/index" />
+          <Stack.Screen name="bills/[id]" />
+          <Stack.Screen name="customers/[id]" />
+          <Stack.Screen name="customers/pay" />
+          <Stack.Screen name="stock/[id]" />
+          <Stack.Screen name="vendors/[id]" />
+          <Stack.Screen name="vendors/pay" />
+          <Stack.Screen name="settings/index" />
+          <Stack.Screen name="settings/shop" />
+          <Stack.Screen name="purchase-costs/index" />
+          <Stack.Screen name="purchase-costs/[id]" />
           <Stack.Screen name="account" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.6, 1] }} />
         </Stack.Protected>
         <Stack.Protected guard={status === 'signedOut'}>
