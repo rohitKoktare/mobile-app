@@ -1,7 +1,5 @@
-import { NotReady } from '@/components/not-ready';
-import { useLanguage } from '@/providers/language';
+import { Money } from '@/screens/vendors';
 
 export default function MoneyRoute() {
-  const { t } = useLanguage();
-  return <NotReady title={t('tab.money')} />;
+  return <Money />;
 }
