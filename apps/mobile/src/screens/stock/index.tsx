@@ -13,7 +13,7 @@ import { Scanner } from '@/components/scanner';
 import { TextField } from '@/components/text-field';
 import { useLanguage } from '@/providers/language';
 import { useShop } from '@/providers/shop';
-import { loadStock, type Elsewhere, type Kind } from '@/screens/stock/queries';
+import { loadStock, type Elsewhere, type Kind, type Sort } from '@/screens/stock/queries';
 import { StockRow } from '@/screens/stock/row';
 import { radius, space, useColors } from '@/theme';
 
@@ -25,13 +25,14 @@ export function Stock() {
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState('');
   const [kind, setKind] = useState<Kind>('all');
+  const [sort, setSort] = useState<Sort>('name');
   const [scanning, setScanning] = useState(false);
   const [pulling, setPulling] = useState(false);
   const wanted = useDeferredValue(search.trim());
 
   const stock = useQuery({
-    queryKey: ['stock', 'list', shopId, kind, wanted],
-    queryFn: () => loadStock(shopId, kind, wanted),
+    queryKey: ['stock', 'list', shopId, kind, wanted, sort],
+    queryFn: () => loadStock(shopId, kind, wanted, sort),
     placeholderData: keepPreviousData,
   });
 
@@ -98,6 +99,18 @@ export function Stock() {
             { value: 'all', label: t('stk.all') },
             { value: 'phone', label: t('stk.phones') },
             { value: 'accessory', label: t('stk.accessories') },
+          ]}
+        />
+      </View>
+      <View style={styles.filter}>
+        <Choice
+          label={t('stk.sort')}
+          showLabel
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: 'name', label: t('stk.sortName') },
+            { value: 'low', label: t('stk.sortLow') },
           ]}
         />
       </View>

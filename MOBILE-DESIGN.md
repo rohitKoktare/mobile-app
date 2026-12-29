@@ -44,12 +44,26 @@ The tab lists everyone, those who owe money first, with the amount in red. A cus
 balance, how old the oldest due is, a history of bills and payments, and two actions: Remind (WhatsApp)
 and Take payment. Taking a payment records money in and lowers the balance.
 
+## Customer report (owner only)
+Reached from an icon button on the Customers tab header; staff never see it. Who bought what in a date
+range — Last month / Last 3 months / Custom (From/To day pickers) — with an optional product filter
+(search, pick one, "Change" to clear it). Everyone who matches is listed with their orders, pieces and
+spend, those who have given marketing consent first; a customer without recorded consent shows "No
+marketing consent" instead of an action, and is still counted in the list and the export, but never in
+the message. A message box above the list composes one common WhatsApp text; once it has words, consented
+customers show "Tap to message" and open WhatsApp with it pre-filled, one at a time, same as Remind. A
+line above the list reads "N can be messaged" and, if any were left out, "M skipped, no consent". Export
+to sheet writes every matching row (name, phone, orders, pieces, spent, last bought, consent) to a CSV and
+opens the phone's share sheet.
+
 ## Stock
 The tab lists every product with how many the shop in view holds now (all shops added up for the owner in
 all-shops view), the price, and where the rest is ("Shop 2 has 8"). The count turns red with "running low"
 at or below the product's limit, or "out of stock" at zero. Search matches a name, our SKU, a scanned
 barcode or an IMEI; the blue button opens the camera to scan into the search. All / Phones / Accessories
-filters the list. A product's screen shows the stock in each shop, the details (price, GST, HSN, code,
+filters the list; Name / Low stock first sorts it, the second putting what needs reordering at the top,
+most urgent (lowest, or out of stock) first, across phones and accessories alike. A product's screen
+shows the stock in each shop, the details (price, GST, HSN, code,
 barcode, limit), the IMEIs of phones in stock, and recent movements. The last cost shows for the owner
 only. The screen is read-only; stock changes through Add stock and sales.
 

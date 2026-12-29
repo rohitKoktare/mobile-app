@@ -1,7 +1,7 @@
 -- Stock: the product list and one product in detail. Run with: npx supabase test db
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(21);
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-0000000000a1', 'owner@test.invalid'),
@@ -20,20 +20,25 @@ insert into staff (business_id, user_id, role, shop_id, name) values
   ('00000000-0000-4000-8000-00000000000b', '00000000-0000-4000-8000-0000000000b1', 'owner', null, 'Other');
 
 -- A phone (no limit) with 2 units in A1 and 1 in A2, and an accessory low in A1 but plenty in A2.
+-- Zeta is a second phone, low in A1 with only 1 unit: lowest of all, though it would sort last
+-- by kind and name.
 insert into products (id, business_id, kind, name, variant, sku, barcode, hsn, gst_rate_bp, price_paise, low_stock_limit) values
   ('00000000-0000-4000-8000-0000000000f1', '00000000-0000-4000-8000-00000000000a', 'phone', 'Nova', '128', 'P-0001', null, '8517', 1800, 1000000, null),
-  ('00000000-0000-4000-8000-0000000000f2', '00000000-0000-4000-8000-00000000000a', 'accessory', 'Glass', null, 'A-0001', '8900000000001', '8517', 1800, 20000, 5);
+  ('00000000-0000-4000-8000-0000000000f2', '00000000-0000-4000-8000-00000000000a', 'accessory', 'Glass', null, 'A-0001', '8900000000001', '8517', 1800, 20000, 5),
+  ('00000000-0000-4000-8000-0000000000f3', '00000000-0000-4000-8000-00000000000a', 'phone', 'Zeta', '64', 'P-0002', null, '8517', 1800, 500000, 2);
 insert into product_costs (product_id, business_id, last_cost_paise) values
   ('00000000-0000-4000-8000-0000000000f1', '00000000-0000-4000-8000-00000000000a', 900000),
   ('00000000-0000-4000-8000-0000000000f2', '00000000-0000-4000-8000-00000000000a', 10000);
 insert into stock_units (id, business_id, shop_id, product_id, status) values
   ('00000000-0000-4000-8000-000000000011', '00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-0000000000f1', 'in_stock'),
   ('00000000-0000-4000-8000-000000000012', '00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-0000000000f1', 'in_stock'),
-  ('00000000-0000-4000-8000-000000000013', '00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-0000000000f1', 'in_stock');
+  ('00000000-0000-4000-8000-000000000013', '00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-0000000000f1', 'in_stock'),
+  ('00000000-0000-4000-8000-000000000014', '00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-0000000000f3', 'in_stock');
 insert into unit_imeis (business_id, imei, unit_id, slot) values
   ('00000000-0000-4000-8000-00000000000a', '350000000000001', '00000000-0000-4000-8000-000000000011', 1),
   ('00000000-0000-4000-8000-00000000000a', '350000000000011', '00000000-0000-4000-8000-000000000012', 1),
-  ('00000000-0000-4000-8000-00000000000a', '350000000000021', '00000000-0000-4000-8000-000000000013', 1);
+  ('00000000-0000-4000-8000-00000000000a', '350000000000021', '00000000-0000-4000-8000-000000000013', 1),
+  ('00000000-0000-4000-8000-00000000000a', '350000000000031', '00000000-0000-4000-8000-000000000014', 1);
 insert into stock_levels (shop_id, product_id, business_id, quantity) values
   ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-0000000000f2', '00000000-0000-4000-8000-00000000000a', 2),
   ('00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-0000000000f2', '00000000-0000-4000-8000-00000000000a', 10);
@@ -50,7 +55,7 @@ set local role authenticated;
 -- Owner, all shops
 select pg_temp.act_as('a1');
 select results_eq($$select name, qty from stock_overview() order by kind, name$$,
-  $$values ('Nova'::text, 3), ('Glass'::text, 12)$$,
+  $$values ('Nova'::text, 3), ('Zeta'::text, 1), ('Glass'::text, 12)$$,
   'owner sees every product with how many across all shops');
 select is((select qty from stock_overview('00000000-0000-4000-8000-000000000001') where name = 'Nova'),
   2, 'a shop view counts only that shop');
@@ -59,7 +64,13 @@ select is((select elsewhere from stock_overview('00000000-0000-4000-8000-0000000
 select is((select low from stock_overview('00000000-0000-4000-8000-000000000001') where name = 'Glass'),
   true, 'an accessory at or below its limit is low');
 select is((select low from stock_overview() where name = 'Nova'), false, 'a product with no limit is never low');
-select is((select count(*) from stock_overview(null, 'phone')), 1::bigint, 'the kind filter keeps only phones');
+select is((select count(*) from stock_overview(null, 'phone')), 2::bigint, 'the kind filter keeps only phones');
+select results_eq($$select name from stock_overview('00000000-0000-4000-8000-000000000001', '', '', 'low')$$,
+  $$values ('Zeta'::text), ('Glass'::text), ('Nova'::text)$$,
+  'low-stock sort puts what needs attention first, most urgent first, across kinds');
+select results_eq($$select name from stock_overview('00000000-0000-4000-8000-000000000001')$$,
+  $$values ('Nova'::text), ('Zeta'::text), ('Glass'::text)$$,
+  'the default sort is unaffected: by kind, then name');
 select is((select name from stock_overview(null, '', '350000000000011')), 'Nova', 'a scanned IMEI finds the phone');
 select is((select name from stock_overview(null, '', 'A-0001')), 'Glass', 'our own code finds the accessory');
 select is((select elsewhere from stock_overview() where name = 'Nova'), '[]'::jsonb,

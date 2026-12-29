@@ -4,7 +4,9 @@
 -- The stock list: every active product with how many the shop in view holds (or all shops
 -- for the owner when p_shop is null), whether it is at or below its limit, and where the
 -- rest is. Search matches a scanned barcode or IMEI, our own SKU, or typed words.
-create function public.stock_overview(p_shop uuid default null, p_kind text default '', p_search text default '')
+-- p_sort: 'name' (default, by kind then name) or 'low' (what needs attention first).
+create function public.stock_overview(p_shop uuid default null, p_kind text default '', p_search text default '',
+  p_sort text default 'name')
 returns table (id uuid, kind public.product_kind, name text, variant text, sku text, barcode text,
   price_paise bigint, gst_rate_bp integer, low_stock_limit integer, qty integer, low boolean, elsewhere jsonb)
 language sql stable security invoker set search_path = '' as $$
@@ -39,7 +41,13 @@ language sql stable security invoker set search_path = '' as $$
       where position(word in lower(concat_ws(' ', p.brand, p.name, p.variant, p.sku))) = 0
     )
   )
-  order by p.kind, p.name, p.variant;
+  order by
+    -- Order-by expressions cannot see the "low" and "qty" output names, so this repeats their formula.
+    case when p_sort = 'low' then
+      case when p.low_stock_limit is not null and coalesce(h.qty, 0) <= p.low_stock_limit then 0 else 1 end
+    end,
+    case when p_sort = 'low' then coalesce(h.qty, 0) end,
+    p.kind, p.name, p.variant;
 $$;
 
 -- One product: its details, the stock in each shop in view, the IMEIs of phones in stock, and
@@ -80,7 +88,7 @@ language sql stable security invoker set search_path = '' as $$
   from public.products p where p.id = p_product;
 $$;
 
-revoke execute on function public.stock_overview(uuid, text, text), public.stock_item(uuid, uuid)
+revoke execute on function public.stock_overview(uuid, text, text, text), public.stock_item(uuid, uuid)
   from public, anon;
-grant execute on function public.stock_overview(uuid, text, text), public.stock_item(uuid, uuid)
+grant execute on function public.stock_overview(uuid, text, text, text), public.stock_item(uuid, uuid)
   to authenticated;

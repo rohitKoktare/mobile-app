@@ -1,8 +1,9 @@
 import { formatRupees, maskMobile } from '@shop/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { SymbolView } from 'expo-symbols';
 import { router } from 'expo-router';
 import { useDeferredValue, useState } from 'react';
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
@@ -17,7 +18,7 @@ import { space, useColors } from '@/theme';
 /** The Customers tab: search, and everyone with what they owe, those owing money first. */
 export function Customers() {
   const { t } = useLanguage();
-  const { shopId } = useShop();
+  const { shopId, member } = useShop();
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState('');
@@ -42,6 +43,19 @@ export function Customers() {
         <AppText variant="title" accessibilityRole="header">
           {t('cust.title')}
         </AppText>
+        {member?.role === 'owner' && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('rpt.title')}
+            onPress={() => router.push('/customers/report')}
+            style={({ pressed }) => [styles.reportButton, pressed && styles.pressed]}>
+            <SymbolView
+              name={{ ios: 'chart.bar.doc.horizontal', android: 'bar_chart', web: 'bar_chart' }}
+              size={24}
+              tintColor={colors.primary}
+            />
+          </Pressable>
+        )}
       </View>
       <View style={styles.search}>
         <TextField
@@ -84,7 +98,15 @@ export function Customers() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: { minHeight: 64, paddingHorizontal: space.xl, justifyContent: 'center' },
+  header: {
+    minHeight: 64,
+    paddingHorizontal: space.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  reportButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.6 },
   search: { paddingHorizontal: space.xl, paddingBottom: space.s },
   content: { flexGrow: 1, paddingHorizontal: space.xl, paddingBottom: space.xl },
 });

@@ -20,3 +20,11 @@ export function daysAgo(iso: string, now: Date = new Date()): number {
 export function todayInIndia(now: Date = new Date()): string {
   return new Date(now.getTime() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
+
+/** A day this many months earlier (negative: later). A shorter month rolls over, as native Date does. */
+export function addMonths(day: string, months: number): string {
+  const [year, month, date] = day.split('-').map(Number);
+  const moved = new Date(year, month - 1 + months, date, 12);
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${moved.getFullYear()}-${two(moved.getMonth() + 1)}-${two(moved.getDate())}`;
+}

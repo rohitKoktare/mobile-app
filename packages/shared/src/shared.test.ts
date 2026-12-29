@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { billMessage } from './message.ts';
 import { saleTotals } from './sale.ts';
 import { cleanCode, isGstin, isImei } from './codes.ts';
-import { formatDay, todayInIndia } from './dates.ts';
+import { addMonths, formatDay, todayInIndia } from './dates.ts';
 import { formatRupees, parseRupees } from './money.ts';
 import { toMobileNumber } from './phone.ts';
 import { purchaseTotals } from './purchase.ts';
@@ -62,6 +62,10 @@ test('days', () => {
   assert.equal(formatDay('2026-01-05', 'mr'), '5 जाने 2026');
   // 7 pm in London is already the next day in India
   assert.equal(todayInIndia(new Date('2026-12-28T19:00:00Z')), '2026-12-29');
+  assert.equal(addMonths('2026-12-29', -1), '2026-11-29');
+  assert.equal(addMonths('2026-12-29', -3), '2026-09-29');
+  // 31 March minus a month: February 2026 has no 31st, so it rolls over to 3 March.
+  assert.equal(addMonths('2026-03-31', -1), '2026-03-03');
 });
 
 test('vendor bill totals match the approved design', () => {

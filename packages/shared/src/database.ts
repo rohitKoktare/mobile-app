@@ -601,6 +601,11 @@ isOneToOne: false
               "amount_paise": number,"at": string,"kind": string,"pending_paise": number,"reference": string,"sale_id": string,"status": string,"title": string
             }[]
                            },
+"customer_purchase_report":
+{ Args: { "p_from": string,"p_product"?: string,"p_shop"?: string,"p_to": string }; Returns: {
+              "consent": boolean,"customer_id": string,"last_bought_at": string,"name": string,"orders": number,"phone": string,"pieces": number,"spent_paise": number
+            }[]
+                           },
 "customers_overview":
 { Args: { "p_search"?: string,"p_shop"?: string }; Returns: {
               "id": string,"name": string,"oldest_at": string,"owed_paise": number,"phone": string
@@ -641,7 +646,7 @@ isOneToOne: false
 { Args: { "p_product": string,"p_shop"?: string }; Returns: Json
                            },
 "stock_overview":
-{ Args: { "p_kind"?: string,"p_search"?: string,"p_shop"?: string }; Returns: {
+{ Args: { "p_kind"?: string,"p_search"?: string,"p_shop"?: string,"p_sort"?: string }; Returns: {
               "barcode": string,"elsewhere": Json,"gst_rate_bp": number,"id": string,"kind": Database["public"]['Enums']["product_kind"],"low": boolean,"low_stock_limit": number,"name": string,"price_paise": number,"qty": number,"sku": string,"variant": string
             }[]
                            },

@@ -3,10 +3,18 @@ import { supabase } from '@/lib/supabase';
 /** Which products to list. 'all' passes an empty filter to the database. */
 export type Kind = 'all' | 'phone' | 'accessory';
 
+/** 'name': by kind then name (the usual order). 'low': what needs attention first. */
+export type Sort = 'name' | 'low';
+
 /** The stock list for a shop (or all shops): every active product with how many it holds now. */
-export async function loadStock(shopId: string | null, kind: Kind, search: string) {
+export async function loadStock(shopId: string | null, kind: Kind, search: string, sort: Sort) {
   const { data } = await supabase
-    .rpc('stock_overview', { p_shop: shopId ?? undefined, p_kind: kind === 'all' ? '' : kind, p_search: search })
+    .rpc('stock_overview', {
+      p_shop: shopId ?? undefined,
+      p_kind: kind === 'all' ? '' : kind,
+      p_search: search,
+      p_sort: sort,
+    })
     .throwOnError();
   return data;
 }
