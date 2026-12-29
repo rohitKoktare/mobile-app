@@ -177,14 +177,14 @@ isOneToOne: false
                   ]
                 },"purchase_items": {
                   Row: {
-                    "business_id": string,"cost_paise": number,"gst_rate_bp": number,"id": string,"product_id": string,"purchase_id": string,"quantity": number,"tax_paise": number,"unit_id": string | null
+                    "business_id": string,"cost_paise": number | null,"gst_rate_bp": number,"id": string,"labels_needed": number,"product_id": string,"purchase_id": string,"quantity": number,"tax_paise": number,"unit_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"cost_paise": number,"gst_rate_bp": number,"id"?: string,"product_id": string,"purchase_id": string,"quantity": number,"tax_paise"?: number,"unit_id"?: string | null
+                    "business_id": string,"cost_paise"?: number | null,"gst_rate_bp": number,"id"?: string,"labels_needed"?: number,"product_id": string,"purchase_id": string,"quantity": number,"tax_paise"?: number,"unit_id"?: string | null
                   }
                   Update: {
-                    "business_id"?: string,"cost_paise"?: number,"gst_rate_bp"?: number,"id"?: string,"product_id"?: string,"purchase_id"?: string,"quantity"?: number,"tax_paise"?: number,"unit_id"?: string | null
+                    "business_id"?: string,"cost_paise"?: number | null,"gst_rate_bp"?: number,"id"?: string,"labels_needed"?: number,"product_id"?: string,"purchase_id"?: string,"quantity"?: number,"tax_paise"?: number,"unit_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -209,14 +209,14 @@ isOneToOne: false
                   ]
                 },"purchases": {
                   Row: {
-                    "bill_date": string,"bill_number": string | null,"business_id": string,"created_at": string,"created_by": string | null,"id": string,"photo_path": string | null,"shop_id": string,"tax_paise": number,"total_paise": number,"vendor_id": string
+                    "bill_date": string,"bill_number": string | null,"business_id": string,"created_at": string,"created_by": string | null,"id": string,"kind": Database["public"]['Enums']["purchase_kind"],"photo_path": string | null,"request_md5": string | null,"shop_id": string,"tax_paise": number,"total_paise": number | null,"vendor_id": string | null,"with_gst": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "bill_date": string,"bill_number"?: string | null,"business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"photo_path"?: string | null,"shop_id": string,"tax_paise"?: number,"total_paise": number,"vendor_id": string
+                    "bill_date": string,"bill_number"?: string | null,"business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["purchase_kind"],"photo_path"?: string | null,"request_md5"?: string | null,"shop_id": string,"tax_paise"?: number,"total_paise"?: number | null,"vendor_id"?: string | null,"with_gst"?: boolean
                   }
                   Update: {
-                    "bill_date"?: string,"bill_number"?: string | null,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"photo_path"?: string | null,"shop_id"?: string,"tax_paise"?: number,"total_paise"?: number,"vendor_id"?: string
+                    "bill_date"?: string,"bill_number"?: string | null,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["purchase_kind"],"photo_path"?: string | null,"request_md5"?: string | null,"shop_id"?: string,"tax_paise"?: number,"total_paise"?: number | null,"vendor_id"?: string | null,"with_gst"?: boolean
                   }
                   Relationships: [
                     {
@@ -241,14 +241,14 @@ isOneToOne: false
                   ]
                 },"sale_items": {
                   Row: {
-                    "business_id": string,"description": string,"gst_rate_bp": number,"hsn": string | null,"id": string,"product_id": string,"quantity": number,"sale_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number,"unit_id": string | null,"unit_price_paise": number
+                    "business_id": string,"description": string,"gst_rate_bp": number,"hsn": string | null,"id": string,"imei": string | null,"line_no": number,"list_price_paise": number | null,"product_id": string,"quantity": number,"sale_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number,"unit_id": string | null,"unit_price_paise": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"description": string,"gst_rate_bp": number,"hsn"?: string | null,"id"?: string,"product_id": string,"quantity": number,"sale_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number,"unit_id"?: string | null,"unit_price_paise": number
+                    "business_id": string,"description": string,"gst_rate_bp": number,"hsn"?: string | null,"id"?: string,"imei"?: string | null,"line_no"?: number,"list_price_paise"?: number | null,"product_id": string,"quantity": number,"sale_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number,"unit_id"?: string | null,"unit_price_paise": number
                   }
                   Update: {
-                    "business_id"?: string,"description"?: string,"gst_rate_bp"?: number,"hsn"?: string | null,"id"?: string,"product_id"?: string,"quantity"?: number,"sale_id"?: string,"tax_paise"?: number,"taxable_paise"?: number,"total_paise"?: number,"unit_id"?: string | null,"unit_price_paise"?: number
+                    "business_id"?: string,"description"?: string,"gst_rate_bp"?: number,"hsn"?: string | null,"id"?: string,"imei"?: string | null,"line_no"?: number,"list_price_paise"?: number | null,"product_id"?: string,"quantity"?: number,"sale_id"?: string,"tax_paise"?: number,"taxable_paise"?: number,"total_paise"?: number,"unit_id"?: string | null,"unit_price_paise"?: number
                   }
                   Relationships: [
                     {
@@ -273,14 +273,14 @@ isOneToOne: false
                   ]
                 },"sales": {
                   Row: {
-                    "business_id": string,"buyer_gstin": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"cgst_paise": number,"customer_id": string | null,"discount_paise": number,"financial_year": string,"id": string,"igst_paise": number,"invoice_number": string,"kind": Database["public"]['Enums']["bill_kind"],"link_token": string,"sequence": number,"sgst_paise": number,"shop_id": string,"sold_at": string,"sold_by": string | null,"status": Database["public"]['Enums']["sale_status"],"taxable_paise": number,"total_paise": number
+                    "business_id": string,"buyer_gstin": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"cgst_paise": number,"customer_id": string | null,"discount_paise": number,"financial_year": string,"id": string,"igst_paise": number,"invoice_number": string,"kind": Database["public"]['Enums']["bill_kind"],"link_token": string,"request_md5": string | null,"sequence": number,"sgst_paise": number,"shop_id": string,"sold_at": string,"sold_by": string | null,"status": Database["public"]['Enums']["sale_status"],"taxable_paise": number,"total_paise": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"buyer_gstin"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"cgst_paise"?: number,"customer_id"?: string | null,"discount_paise"?: number,"financial_year": string,"id"?: string,"igst_paise"?: number,"invoice_number": string,"kind"?: Database["public"]['Enums']["bill_kind"],"link_token"?: string,"sequence": number,"sgst_paise"?: number,"shop_id": string,"sold_at"?: string,"sold_by"?: string | null,"status"?: Database["public"]['Enums']["sale_status"],"taxable_paise": number,"total_paise": number
+                    "business_id": string,"buyer_gstin"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"cgst_paise"?: number,"customer_id"?: string | null,"discount_paise"?: number,"financial_year": string,"id"?: string,"igst_paise"?: number,"invoice_number": string,"kind"?: Database["public"]['Enums']["bill_kind"],"link_token"?: string,"request_md5"?: string | null,"sequence": number,"sgst_paise"?: number,"shop_id": string,"sold_at"?: string,"sold_by"?: string | null,"status"?: Database["public"]['Enums']["sale_status"],"taxable_paise": number,"total_paise": number
                   }
                   Update: {
-                    "business_id"?: string,"buyer_gstin"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"cgst_paise"?: number,"customer_id"?: string | null,"discount_paise"?: number,"financial_year"?: string,"id"?: string,"igst_paise"?: number,"invoice_number"?: string,"kind"?: Database["public"]['Enums']["bill_kind"],"link_token"?: string,"sequence"?: number,"sgst_paise"?: number,"shop_id"?: string,"sold_at"?: string,"sold_by"?: string | null,"status"?: Database["public"]['Enums']["sale_status"],"taxable_paise"?: number,"total_paise"?: number
+                    "business_id"?: string,"buyer_gstin"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"cgst_paise"?: number,"customer_id"?: string | null,"discount_paise"?: number,"financial_year"?: string,"id"?: string,"igst_paise"?: number,"invoice_number"?: string,"kind"?: Database["public"]['Enums']["bill_kind"],"link_token"?: string,"request_md5"?: string | null,"sequence"?: number,"sgst_paise"?: number,"shop_id"?: string,"sold_at"?: string,"sold_by"?: string | null,"status"?: Database["public"]['Enums']["sale_status"],"taxable_paise"?: number,"total_paise"?: number
                   }
                   Relationships: [
                     {
@@ -479,17 +479,23 @@ isOneToOne: false
                   ]
                 },"vendor_dues": {
                   Row: {
-                    "amount_paise": number,"business_id": string,"id": number,"kind": Database["public"]['Enums']["due_kind"],"made_at": string,"note": string | null,"purchase_id": string | null,"shop_id": string,"vendor_id": string
+                    "amount_paise": number,"business_id": string,"id": number,"kind": Database["public"]['Enums']["due_kind"],"made_at": string,"note": string | null,"payment_id": string | null,"purchase_id": string | null,"shop_id": string,"vendor_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_paise": number,"business_id": string,"id"?: never,"kind": Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"purchase_id"?: string | null,"shop_id": string,"vendor_id": string
+                    "amount_paise": number,"business_id": string,"id"?: never,"kind": Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"purchase_id"?: string | null,"shop_id": string,"vendor_id": string
                   }
                   Update: {
-                    "amount_paise"?: number,"business_id"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"purchase_id"?: string | null,"shop_id"?: string,"vendor_id"?: string
+                    "amount_paise"?: number,"business_id"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"purchase_id"?: string | null,"shop_id"?: string,"vendor_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "vendor_dues_payment_id_business_id_fkey"
+      columns: ["payment_id","business_id"]
+isOneToOne: false
+      referencedRelation: "vendor_payments"
+      referencedColumns: ["id","business_id"]
+    },{
       foreignKeyName: "vendor_dues_purchase_id_business_id_fkey"
       columns: ["purchase_id","business_id"]
 isOneToOne: false
@@ -503,6 +509,44 @@ isOneToOne: false
       referencedColumns: ["id","business_id"]
     },{
       foreignKeyName: "vendor_dues_vendor_id_business_id_fkey"
+      columns: ["vendor_id","business_id"]
+isOneToOne: false
+      referencedRelation: "vendors"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"vendor_payments": {
+                  Row: {
+                    "amount_paise": number,"business_id": string,"id": string,"method": Database["public"]['Enums']["payment_method"],"paid_at": string,"paid_by": string | null,"purchase_id": string | null,"shop_id": string,"vendor_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paise": number,"business_id": string,"id"?: string,"method": Database["public"]['Enums']["payment_method"],"paid_at"?: string,"paid_by"?: string | null,"purchase_id"?: string | null,"shop_id": string,"vendor_id": string
+                  }
+                  Update: {
+                    "amount_paise"?: number,"business_id"?: string,"id"?: string,"method"?: Database["public"]['Enums']["payment_method"],"paid_at"?: string,"paid_by"?: string | null,"purchase_id"?: string | null,"shop_id"?: string,"vendor_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "vendor_payments_paid_by_business_id_fkey"
+      columns: ["paid_by","business_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "vendor_payments_purchase_id_business_id_fkey"
+      columns: ["purchase_id","business_id"]
+isOneToOne: false
+      referencedRelation: "purchases"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "vendor_payments_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "vendor_payments_vendor_id_business_id_fkey"
       columns: ["vendor_id","business_id"]
 isOneToOne: false
       referencedRelation: "vendors"
@@ -543,12 +587,80 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "home_summary":
+            "add_stock":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"cancel_sale":
+{ Args: { "p_reason"?: string,"p_sale": string }; Returns: undefined
+                           },
+"create_sale":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"customer_ledger":
+{ Args: { "p_customer": string,"p_shop"?: string }; Returns: {
+              "amount_paise": number,"at": string,"kind": string,"pending_paise": number,"reference": string,"sale_id": string,"status": string,"title": string
+            }[]
+                           },
+"customers_overview":
+{ Args: { "p_search"?: string,"p_shop"?: string }; Returns: {
+              "id": string,"name": string,"oldest_at": string,"owed_paise": number,"phone": string
+            }[]
+                           },
+"enter_purchase_cost":
+{ Args: { "p": Json }; Returns: undefined
+                           },
+"find_for_sale":
+{ Args: { "p_shop": string,"p_text": string }; Returns: {
+              "exact": boolean,"gst_rate_bp": number,"imei": string,"in_stock": number,"kind": Database["public"]['Enums']["product_kind"],"name": string,"price_paise": number,"product_id": string,"status": string,"unit_id": string,"variant": string
+            }[]
+                           },
+"find_products":
+{ Args: { "p_text": string }; Returns: {
+              "barcode": string,"brand": string,"gst_rate_bp": number,"id": string,"kind": Database["public"]['Enums']["product_kind"],"name": string,"price_paise": number,"sku": string,"variant": string
+            }[]
+                           },
+"home_numbers":
 { Args: { "p_shop"?: string }; Returns: Json
+                           },
+"home_summary":
+{ Args: { "p_shop"?: string }; Returns: Json
+                           },
+"money_summary":
+{ Args: { "p_period"?: string,"p_shop"?: string }; Returns: Json
+                           },
+"pay_vendor":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"save_business":
+{ Args: { "p": Json }; Returns: undefined
+                           },
+"save_shop":
+{ Args: { "p": Json }; Returns: undefined
+                           },
+"stock_item":
+{ Args: { "p_product": string,"p_shop"?: string }; Returns: Json
+                           },
+"stock_overview":
+{ Args: { "p_kind"?: string,"p_search"?: string,"p_shop"?: string }; Returns: {
+              "barcode": string,"elsewhere": Json,"gst_rate_bp": number,"id": string,"kind": Database["public"]['Enums']["product_kind"],"low": boolean,"low_stock_limit": number,"name": string,"price_paise": number,"qty": number,"sku": string,"variant": string
+            }[]
+                           },
+"take_payment":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"vendor_ledger":
+{ Args: { "p_shop"?: string,"p_vendor": string }; Returns: {
+              "amount_paise": number,"at": string,"kind": string,"pending_paise": number,"purchase_id": string,"reference": string,"title": string
+            }[]
+                           },
+"vendors_overview":
+{ Args: { "p_search"?: string,"p_shop"?: string }; Returns: {
+              "id": string,"name": string,"oldest_at": string,"owed_paise": number,"phone": string
+            }[]
                            }
           }
           Enums: {
-            "bill_kind": "simple"|"gst","due_kind": "opening"|"bill"|"payment"|"cancelled"|"correction","movement_reason": "opening"|"purchase"|"sale"|"sale_cancelled"|"customer_return"|"vendor_return"|"transfer_out"|"transfer_in"|"repair_use"|"correction","payment_method": "cash"|"upi"|"card","product_kind": "phone"|"accessory","sale_status": "done"|"cancelled","staff_role": "owner"|"staff","unit_status": "in_stock"|"sold"|"returned_to_vendor"|"in_transit"
+            "bill_kind": "simple"|"gst","due_kind": "opening"|"bill"|"payment"|"cancelled"|"correction","movement_reason": "opening"|"purchase"|"sale"|"sale_cancelled"|"customer_return"|"vendor_return"|"transfer_out"|"transfer_in"|"repair_use"|"correction","payment_method": "cash"|"upi"|"card"|"bank","product_kind": "phone"|"accessory","purchase_kind": "vendor_bill"|"opening","sale_status": "done"|"cancelled","staff_role": "owner"|"staff","unit_status": "in_stock"|"sold"|"returned_to_vendor"|"in_transit"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -664,7 +776,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "bill_kind": ["simple", "gst"],"due_kind": ["opening", "bill", "payment", "cancelled", "correction"],"movement_reason": ["opening", "purchase", "sale", "sale_cancelled", "customer_return", "vendor_return", "transfer_out", "transfer_in", "repair_use", "correction"],"payment_method": ["cash", "upi", "card"],"product_kind": ["phone", "accessory"],"sale_status": ["done", "cancelled"],"staff_role": ["owner", "staff"],"unit_status": ["in_stock", "sold", "returned_to_vendor", "in_transit"]
+            "bill_kind": ["simple", "gst"],"due_kind": ["opening", "bill", "payment", "cancelled", "correction"],"movement_reason": ["opening", "purchase", "sale", "sale_cancelled", "customer_return", "vendor_return", "transfer_out", "transfer_in", "repair_use", "correction"],"payment_method": ["cash", "upi", "card", "bank"],"product_kind": ["phone", "accessory"],"purchase_kind": ["vendor_bill", "opening"],"sale_status": ["done", "cancelled"],"staff_role": ["owner", "staff"],"unit_status": ["in_stock", "sold", "returned_to_vendor", "in_transit"]
           }
         }
 } as const

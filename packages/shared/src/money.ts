@@ -8,3 +8,10 @@ export function formatRupees(paise: number): string {
   const grouped = before ? `${before},${lastThree}` : lastThree;
   return `${paise < 0 ? '-' : ''}₹${grouped}${rest ? `.${String(rest).padStart(2, '0')}` : ''}`;
 }
+
+/** Reads typed rupees as whole paise: "11,500" is 1150000. Null when it is not an amount. */
+export function parseRupees(typed: string): number | null {
+  const match = /^₹?(\d{1,9})(?:\.(\d{1,2}))?$/.exec(typed.replace(/[\s,]/g, ''));
+  if (!match) return null;
+  return Number(match[1]) * 100 + Number((match[2] ?? '').padEnd(2, '0'));
+}
