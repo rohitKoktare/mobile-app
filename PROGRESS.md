@@ -8,9 +8,10 @@ look and behave see [MOBILE-DESIGN.md](MOBILE-DESIGN.md); for the build order se
 ## Where we are
 Milestone 1 (stock) and most of milestone 2 (selling) are built and tested on the demo shop.
 The app reads the database directly and every save goes through its own atomic database function.
-Health right now: database tests 189 pass (8 files), unit tests 11 pass, lint clean, type-check clean,
+Health right now: database tests 202 pass (9 files), unit tests 11 pass, lint clean, type-check clean,
 Android export clean. Each screen below was checked in a browser against the demo data, and the demo
-data was restored after any check that wrote to it.
+data was restored after any check that wrote to it. Latest round (Stock sort and the Customer report)
+is committed and pushed to `origin/master`.
 
 ## Done — screens
 | Screen | What it does |
@@ -22,8 +23,9 @@ data was restored after any check that wrote to it.
 | Bills | Bills list and one bill; WhatsApp the bill; owner can cancel (never delete). |
 | Add stock | Vendor, find/scan item, phones by IMEI and accessories by quantity; staff add with no cost. |
 | Purchase costs | Owner fills in the cost of bills staff added, so cost and profit stay owner-only. |
-| Stock (tab) + item | Stock levels per shop and grand total, low-stock in red, search; an item shows stock, IMEIs, and movements. |
+| Stock (tab) + item | Stock levels per shop and grand total, low-stock in red, search, Name / Low stock first sort; an item shows stock, IMEIs, and movements. |
 | Customers (tab) + customer | Customers and what they owe; a customer shows balance, history, Remind and Take payment. |
+| Customer report | Owner only: who bought what in a date range (or by product), a common WhatsApp message to consented customers, CSV export. |
 | Money (tab) | Cash summary (Today / This month: sold, cash in, UPI and card in, vendor payouts owner-only) + vendor dues. |
 | Vendor + Pay vendor | A vendor's balance, costed bills and payments, and paying a vendor (owner only). |
 | Settings | Owner only: business name + GSTIN, and each shop's name/address/phone (invoice code locked). |
@@ -69,13 +71,14 @@ presses send. No paid WhatsApp API and no automatic sending.
   `wa.me` link. (`billMessage` in shared, `bills/whatsapp.ts`.)
 - Udhaar reminder — a gentle "you have ₹… pending" message to the customer, from their screen.
   (`reminderMessage` in shared, `customers/whatsapp.ts`.)
-- Both messages are in English and Marathi and use the shop's own name.
+- Promotions — a common message from the Customer report screen (owner only), tap-to-send to every
+  customer who has given recorded consent (`promo_consent_at`); others are shown and exported, but
+  never messaged. (`customers/report`.)
+- All messages are in English and Marathi and use the shop's own name.
 
 **Reserved but not built yet**
 - Hosted bill page. Every sale already has an unguessable `link_token`, but there is no web page to open
   with it, so the bill goes as text only — no link to a shareable bill yet. (The page waits on the dashboard / hosting.)
-- Promotions. The customer table has a `promo_consent_at` consent column, but there is no promo-sending
-  feature. Promotions will go out only to customers who have given recorded consent.
 
 **Not planned for now**
 - Automatic reminders and offers, and the paid WhatsApp Business API — a later step, after go-live.
