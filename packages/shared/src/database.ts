@@ -1,0 +1,670 @@
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "public": {
+          Tables: {
+            "businesses": {
+                  Row: {
+                    "created_at": string,"gstin": string | null,"id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"gstin"?: string | null,"id"?: string,"name": string
+                  }
+                  Update: {
+                    "created_at"?: string,"gstin"?: string | null,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"customer_dues": {
+                  Row: {
+                    "amount_paise": number,"business_id": string,"customer_id": string,"id": number,"kind": Database["public"]['Enums']["due_kind"],"made_at": string,"note": string | null,"payment_id": string | null,"sale_id": string | null,"shop_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paise": number,"business_id": string,"customer_id": string,"id"?: never,"kind": Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"sale_id"?: string | null,"shop_id": string
+                  }
+                  Update: {
+                    "amount_paise"?: number,"business_id"?: string,"customer_id"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"sale_id"?: string | null,"shop_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_dues_customer_id_business_id_fkey"
+      columns: ["customer_id","business_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "customer_dues_payment_id_business_id_fkey"
+      columns: ["payment_id","business_id"]
+isOneToOne: false
+      referencedRelation: "payments"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "customer_dues_sale_id_business_id_fkey"
+      columns: ["sale_id","business_id"]
+isOneToOne: false
+      referencedRelation: "sales"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "customer_dues_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"customers": {
+                  Row: {
+                    "address": string | null,"business_id": string,"created_at": string,"gstin": string | null,"id": string,"name": string,"phone": string | null,"promo_consent_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"business_id": string,"created_at"?: string,"gstin"?: string | null,"id"?: string,"name": string,"phone"?: string | null,"promo_consent_at"?: string | null
+                  }
+                  Update: {
+                    "address"?: string | null,"business_id"?: string,"created_at"?: string,"gstin"?: string | null,"id"?: string,"name"?: string,"phone"?: string | null,"promo_consent_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customers_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"invoice_counters": {
+                  Row: {
+                    "financial_year": string,"last_number": number,"shop_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "financial_year": string,"last_number"?: number,"shop_id": string
+                  }
+                  Update: {
+                    "financial_year"?: string,"last_number"?: number,"shop_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invoice_counters_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payments": {
+                  Row: {
+                    "amount_paise": number,"business_id": string,"customer_id": string | null,"id": string,"method": Database["public"]['Enums']["payment_method"],"received_at": string,"received_by": string | null,"sale_id": string | null,"shop_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paise": number,"business_id": string,"customer_id"?: string | null,"id"?: string,"method": Database["public"]['Enums']["payment_method"],"received_at"?: string,"received_by"?: string | null,"sale_id"?: string | null,"shop_id": string
+                  }
+                  Update: {
+                    "amount_paise"?: number,"business_id"?: string,"customer_id"?: string | null,"id"?: string,"method"?: Database["public"]['Enums']["payment_method"],"received_at"?: string,"received_by"?: string | null,"sale_id"?: string | null,"shop_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payments_customer_id_business_id_fkey"
+      columns: ["customer_id","business_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "payments_received_by_business_id_fkey"
+      columns: ["received_by","business_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "payments_sale_id_business_id_fkey"
+      columns: ["sale_id","business_id"]
+isOneToOne: false
+      referencedRelation: "sales"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "payments_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"product_costs": {
+                  Row: {
+                    "business_id": string,"last_cost_paise": number,"product_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"last_cost_paise": number,"product_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "business_id"?: string,"last_cost_paise"?: number,"product_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "product_costs_product_id_business_id_fkey"
+      columns: ["product_id","business_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"products": {
+                  Row: {
+                    "active": boolean,"barcode": string | null,"brand": string | null,"business_id": string,"created_at": string,"gst_rate_bp": number,"hsn": string | null,"id": string,"kind": Database["public"]['Enums']["product_kind"],"low_stock_limit": number | null,"name": string,"price_paise": number,"sku": string,"variant": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"barcode"?: string | null,"brand"?: string | null,"business_id": string,"created_at"?: string,"gst_rate_bp": number,"hsn"?: string | null,"id"?: string,"kind": Database["public"]['Enums']["product_kind"],"low_stock_limit"?: number | null,"name": string,"price_paise": number,"sku": string,"variant"?: string | null
+                  }
+                  Update: {
+                    "active"?: boolean,"barcode"?: string | null,"brand"?: string | null,"business_id"?: string,"created_at"?: string,"gst_rate_bp"?: number,"hsn"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["product_kind"],"low_stock_limit"?: number | null,"name"?: string,"price_paise"?: number,"sku"?: string,"variant"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "products_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"purchase_items": {
+                  Row: {
+                    "business_id": string,"cost_paise": number,"gst_rate_bp": number,"id": string,"product_id": string,"purchase_id": string,"quantity": number,"tax_paise": number,"unit_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"cost_paise": number,"gst_rate_bp": number,"id"?: string,"product_id": string,"purchase_id": string,"quantity": number,"tax_paise"?: number,"unit_id"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"cost_paise"?: number,"gst_rate_bp"?: number,"id"?: string,"product_id"?: string,"purchase_id"?: string,"quantity"?: number,"tax_paise"?: number,"unit_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "purchase_items_product_id_business_id_fkey"
+      columns: ["product_id","business_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "purchase_items_purchase_id_business_id_fkey"
+      columns: ["purchase_id","business_id"]
+isOneToOne: false
+      referencedRelation: "purchases"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "purchase_items_unit_id_business_id_fkey"
+      columns: ["unit_id","business_id"]
+isOneToOne: false
+      referencedRelation: "stock_units"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"purchases": {
+                  Row: {
+                    "bill_date": string,"bill_number": string | null,"business_id": string,"created_at": string,"created_by": string | null,"id": string,"photo_path": string | null,"shop_id": string,"tax_paise": number,"total_paise": number,"vendor_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bill_date": string,"bill_number"?: string | null,"business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"photo_path"?: string | null,"shop_id": string,"tax_paise"?: number,"total_paise": number,"vendor_id": string
+                  }
+                  Update: {
+                    "bill_date"?: string,"bill_number"?: string | null,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"photo_path"?: string | null,"shop_id"?: string,"tax_paise"?: number,"total_paise"?: number,"vendor_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "purchases_created_by_business_id_fkey"
+      columns: ["created_by","business_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "purchases_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "purchases_vendor_id_business_id_fkey"
+      columns: ["vendor_id","business_id"]
+isOneToOne: false
+      referencedRelation: "vendors"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"sale_items": {
+                  Row: {
+                    "business_id": string,"description": string,"gst_rate_bp": number,"hsn": string | null,"id": string,"product_id": string,"quantity": number,"sale_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number,"unit_id": string | null,"unit_price_paise": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"description": string,"gst_rate_bp": number,"hsn"?: string | null,"id"?: string,"product_id": string,"quantity": number,"sale_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number,"unit_id"?: string | null,"unit_price_paise": number
+                  }
+                  Update: {
+                    "business_id"?: string,"description"?: string,"gst_rate_bp"?: number,"hsn"?: string | null,"id"?: string,"product_id"?: string,"quantity"?: number,"sale_id"?: string,"tax_paise"?: number,"taxable_paise"?: number,"total_paise"?: number,"unit_id"?: string | null,"unit_price_paise"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sale_items_product_id_business_id_fkey"
+      columns: ["product_id","business_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "sale_items_sale_id_business_id_fkey"
+      columns: ["sale_id","business_id"]
+isOneToOne: false
+      referencedRelation: "sales"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "sale_items_unit_id_business_id_fkey"
+      columns: ["unit_id","business_id"]
+isOneToOne: false
+      referencedRelation: "stock_units"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"sales": {
+                  Row: {
+                    "business_id": string,"buyer_gstin": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"cgst_paise": number,"customer_id": string | null,"discount_paise": number,"financial_year": string,"id": string,"igst_paise": number,"invoice_number": string,"kind": Database["public"]['Enums']["bill_kind"],"link_token": string,"sequence": number,"sgst_paise": number,"shop_id": string,"sold_at": string,"sold_by": string | null,"status": Database["public"]['Enums']["sale_status"],"taxable_paise": number,"total_paise": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"buyer_gstin"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"cgst_paise"?: number,"customer_id"?: string | null,"discount_paise"?: number,"financial_year": string,"id"?: string,"igst_paise"?: number,"invoice_number": string,"kind"?: Database["public"]['Enums']["bill_kind"],"link_token"?: string,"sequence": number,"sgst_paise"?: number,"shop_id": string,"sold_at"?: string,"sold_by"?: string | null,"status"?: Database["public"]['Enums']["sale_status"],"taxable_paise": number,"total_paise": number
+                  }
+                  Update: {
+                    "business_id"?: string,"buyer_gstin"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"cgst_paise"?: number,"customer_id"?: string | null,"discount_paise"?: number,"financial_year"?: string,"id"?: string,"igst_paise"?: number,"invoice_number"?: string,"kind"?: Database["public"]['Enums']["bill_kind"],"link_token"?: string,"sequence"?: number,"sgst_paise"?: number,"shop_id"?: string,"sold_at"?: string,"sold_by"?: string | null,"status"?: Database["public"]['Enums']["sale_status"],"taxable_paise"?: number,"total_paise"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sales_cancelled_by_business_id_fkey"
+      columns: ["cancelled_by","business_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "sales_customer_id_business_id_fkey"
+      columns: ["customer_id","business_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "sales_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "sales_sold_by_business_id_fkey"
+      columns: ["sold_by","business_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"shops": {
+                  Row: {
+                    "active": boolean,"address": string | null,"business_id": string,"created_at": string,"id": string,"invoice_code": string,"name": string,"phone": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"address"?: string | null,"business_id": string,"created_at"?: string,"id"?: string,"invoice_code": string,"name": string,"phone"?: string | null
+                  }
+                  Update: {
+                    "active"?: boolean,"address"?: string | null,"business_id"?: string,"created_at"?: string,"id"?: string,"invoice_code"?: string,"name"?: string,"phone"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shops_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"staff": {
+                  Row: {
+                    "active": boolean,"business_id": string,"created_at": string,"id": string,"name": string,"phone": string | null,"role": Database["public"]['Enums']["staff_role"],"shop_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"business_id": string,"created_at"?: string,"id"?: string,"name": string,"phone"?: string | null,"role": Database["public"]['Enums']["staff_role"],"shop_id"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "active"?: boolean,"business_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"phone"?: string | null,"role"?: Database["public"]['Enums']["staff_role"],"shop_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "staff_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"stock_levels": {
+                  Row: {
+                    "business_id": string,"product_id": string,"quantity": number,"shop_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"product_id": string,"quantity"?: number,"shop_id": string
+                  }
+                  Update: {
+                    "business_id"?: string,"product_id"?: string,"quantity"?: number,"shop_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_levels_product_id_business_id_fkey"
+      columns: ["product_id","business_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "stock_levels_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"stock_movements": {
+                  Row: {
+                    "business_id": string,"change": number,"id": number,"made_at": string,"made_by": string | null,"product_id": string,"purchase_id": string | null,"reason": Database["public"]['Enums']["movement_reason"],"sale_id": string | null,"shop_id": string,"unit_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"change": number,"id"?: never,"made_at"?: string,"made_by"?: string | null,"product_id": string,"purchase_id"?: string | null,"reason": Database["public"]['Enums']["movement_reason"],"sale_id"?: string | null,"shop_id": string,"unit_id"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"change"?: number,"id"?: never,"made_at"?: string,"made_by"?: string | null,"product_id"?: string,"purchase_id"?: string | null,"reason"?: Database["public"]['Enums']["movement_reason"],"sale_id"?: string | null,"shop_id"?: string,"unit_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_movements_made_by_business_id_fkey"
+      columns: ["made_by","business_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "stock_movements_product_id_business_id_fkey"
+      columns: ["product_id","business_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "stock_movements_purchase_id_business_id_fkey"
+      columns: ["purchase_id","business_id"]
+isOneToOne: false
+      referencedRelation: "purchases"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "stock_movements_sale_id_business_id_fkey"
+      columns: ["sale_id","business_id"]
+isOneToOne: false
+      referencedRelation: "sales"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "stock_movements_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "stock_movements_unit_id_business_id_fkey"
+      columns: ["unit_id","business_id"]
+isOneToOne: false
+      referencedRelation: "stock_units"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"stock_units": {
+                  Row: {
+                    "business_id": string,"created_at": string,"id": string,"product_id": string,"shop_id": string,"status": Database["public"]['Enums']["unit_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"id"?: string,"product_id": string,"shop_id": string,"status"?: Database["public"]['Enums']["unit_status"]
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"id"?: string,"product_id"?: string,"shop_id"?: string,"status"?: Database["public"]['Enums']["unit_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_units_product_id_business_id_fkey"
+      columns: ["product_id","business_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "stock_units_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"unit_imeis": {
+                  Row: {
+                    "business_id": string,"imei": string,"slot": number,"unit_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"imei": string,"slot": number,"unit_id": string
+                  }
+                  Update: {
+                    "business_id"?: string,"imei"?: string,"slot"?: number,"unit_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "unit_imeis_unit_id_business_id_fkey"
+      columns: ["unit_id","business_id"]
+isOneToOne: false
+      referencedRelation: "stock_units"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"vendor_dues": {
+                  Row: {
+                    "amount_paise": number,"business_id": string,"id": number,"kind": Database["public"]['Enums']["due_kind"],"made_at": string,"note": string | null,"purchase_id": string | null,"shop_id": string,"vendor_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paise": number,"business_id": string,"id"?: never,"kind": Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"purchase_id"?: string | null,"shop_id": string,"vendor_id": string
+                  }
+                  Update: {
+                    "amount_paise"?: number,"business_id"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"purchase_id"?: string | null,"shop_id"?: string,"vendor_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "vendor_dues_purchase_id_business_id_fkey"
+      columns: ["purchase_id","business_id"]
+isOneToOne: false
+      referencedRelation: "purchases"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "vendor_dues_shop_id_business_id_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "vendor_dues_vendor_id_business_id_fkey"
+      columns: ["vendor_id","business_id"]
+isOneToOne: false
+      referencedRelation: "vendors"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"vendors": {
+                  Row: {
+                    "address": string | null,"business_id": string,"created_at": string,"gstin": string | null,"id": string,"name": string,"phone": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"business_id": string,"created_at"?: string,"gstin"?: string | null,"id"?: string,"name": string,"phone"?: string | null
+                  }
+                  Update: {
+                    "address"?: string | null,"business_id"?: string,"created_at"?: string,"gstin"?: string | null,"id"?: string,"name"?: string,"phone"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "vendors_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            "shop_stock": {
+                  Row: {
+                    "business_id": string | null,"product_id": string | null,"quantity": number | null,"shop_id": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
+          }
+          Functions: {
+            "home_summary":
+{ Args: { "p_shop"?: string }; Returns: Json
+                           }
+          }
+          Enums: {
+            "bill_kind": "simple"|"gst","due_kind": "opening"|"bill"|"payment"|"cancelled"|"correction","movement_reason": "opening"|"purchase"|"sale"|"sale_cancelled"|"customer_return"|"vendor_return"|"transfer_out"|"transfer_in"|"repair_use"|"correction","payment_method": "cash"|"upi"|"card","product_kind": "phone"|"accessory","sale_status": "done"|"cancelled","staff_role": "owner"|"staff","unit_status": "in_stock"|"sold"|"returned_to_vendor"|"in_transit"
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "public": {
+          Enums: {
+            "bill_kind": ["simple", "gst"],"due_kind": ["opening", "bill", "payment", "cancelled", "correction"],"movement_reason": ["opening", "purchase", "sale", "sale_cancelled", "customer_return", "vendor_return", "transfer_out", "transfer_in", "repair_use", "correction"],"payment_method": ["cash", "upi", "card"],"product_kind": ["phone", "accessory"],"sale_status": ["done", "cancelled"],"staff_role": ["owner", "staff"],"unit_status": ["in_stock", "sold", "returned_to_vendor", "in_transit"]
+          }
+        }
+} as const
