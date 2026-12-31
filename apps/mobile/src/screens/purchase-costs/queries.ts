@@ -15,7 +15,7 @@ export async function loadPurchase(id: string) {
   const { data } = await supabase
     .from('purchases')
     .select(
-      'id, kind, bill_number, bill_date, photo_path, total_paise, vendors(name), ' +
+      'id, kind, bill_number, bill_date, photo_path, total_paise, tax_paise, vendors(name), ' +
         'purchase_items(product_id, quantity, gst_rate_bp, cost_paise, products(name, variant))',
     )
     .eq('id', id)
@@ -29,6 +29,7 @@ export async function loadPurchase(id: string) {
     bill_date: string;
     photo_path: string | null;
     total_paise: number | null;
+    tax_paise: number;
     vendors: { name: string } | null;
     purchase_items: {
       product_id: string;
@@ -38,11 +39,4 @@ export async function loadPurchase(id: string) {
       products: { name: string; variant: string | null };
     }[];
   };
-}
-
-/** A link to the bill photo that works for an hour. */
-export async function loadPhoto(path: string) {
-  const { data, error } = await supabase.storage.from('vendor-bills').createSignedUrl(path, 3600);
-  if (error) throw error;
-  return data.signedUrl;
 }

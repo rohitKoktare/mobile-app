@@ -8,6 +8,10 @@ export type MoneySummary = {
   bills: number;
   cashPaise: number;
   digitalPaise: number;
+  /** Items taken back: the credit notes made, their total, and how much of it went back as money. */
+  returnsPaise: number;
+  returns: number;
+  paidBackPaise: number;
   /** Paid out to vendors. Null for staff, whom the vendor rules keep out. */
   vendorPaidPaise: number | null;
 };

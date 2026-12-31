@@ -24,7 +24,7 @@ export function TextField({ label, error, before, after, style, onFocus, onBlur,
         {before && <AppText color="textMuted">{before}</AppText>}
         <TextInput
           {...props}
-          accessibilityLabel={label}
+          accessibilityLabel={props.accessibilityLabel ?? label}
           accessibilityHint={error ?? undefined}
           onFocus={(event) => {
             setFocused(true);

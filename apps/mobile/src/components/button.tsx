@@ -11,9 +11,11 @@ type Props = {
   look?: 'big' | 'main' | 'outline';
   icon?: SymbolViewProps['name'];
   busy?: boolean;
+  /** Cannot be pressed now, for example while another button's work is running. Shown faded. */
+  disabled?: boolean;
 };
 
-export function Button({ label, onPress, look = 'outline', icon, busy = false }: Props) {
+export function Button({ label, onPress, look = 'outline', icon, busy = false, disabled = false }: Props) {
   const colors = useColors();
   const filled = look !== 'outline';
   const ink = filled ? colors.onAction : colors.primary;
@@ -22,14 +24,15 @@ export function Button({ label, onPress, look = 'outline', icon, busy = false }:
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ busy, disabled: busy }}
-      disabled={busy}
+      accessibilityState={{ busy, disabled: busy || disabled }}
+      disabled={busy || disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         look === 'big' && styles.big,
         filled ? { backgroundColor: colors.action } : { borderWidth: 1.5, borderColor: colors.primary },
         pressed && styles.pressed,
+        disabled && !busy && styles.faded,
       ]}>
       {busy && <ActivityIndicator color={ink} />}
       {icon && !busy && <SymbolView name={icon} size={look === 'big' ? 28 : 22} tintColor={ink} />}
@@ -53,5 +56,6 @@ const styles = StyleSheet.create({
   },
   big: { minHeight: 76, borderRadius: radius.mainButton },
   pressed: { opacity: 0.75 },
+  faded: { opacity: 0.5 },
   label: { flexShrink: 1, textAlign: 'center' },
 });

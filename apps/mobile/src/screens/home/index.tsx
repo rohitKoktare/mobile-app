@@ -126,6 +126,14 @@ function Rows({ summary }: { summary: HomeSummary }) {
           value={formatRupees(summary.vendorsOwedPaise)}
         />
       )}
+      {summary.returns > 0 && (
+        <SummaryRow
+          title={t('home.returnsToday')}
+          hint={count(summary.returns, 'creditNotes')}
+          value={`− ${formatRupees(summary.returnsPaise)}`}
+          onPress={() => router.push('/bills')}
+        />
+      )}
       <SummaryRow
         title={t('home.runningLow')}
         hint={t('home.runningLowHint')}

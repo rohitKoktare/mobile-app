@@ -31,7 +31,8 @@ export function CustomerDetail({ id }: { id: string }) {
 
   const remind = () => {
     setFailed(false);
-    if (!customer.data?.phone) return setFailed(true);
+    // Without a number the screen already says so (cust.noNumber).
+    if (!customer.data?.phone) return;
     openReminder(
       { name: customer.data.name, phone: customer.data.phone, owedPaise, businessName: customer.data.businesses.name },
       language,
@@ -71,6 +72,20 @@ export function CustomerDetail({ id }: { id: string }) {
                 value={formatRupees(row.amount_paise)}
                 onPress={row.sale_id ? () => router.push({ pathname: '/bills/[id]', params: { id: row.sale_id! } }) : undefined}
               />
+            ) : row.kind === 'return' ? (
+              <SummaryRow
+                key={row.reference ?? index}
+                title={`${t('cust.return')} ${row.reference ?? ''}`}
+                hint={[
+                  formatDay(todayInIndia(new Date(row.at)), language),
+                  row.title,
+                  row.pending_paise > 0 ? t('cust.offDue').replace('{amount}', formatRupees(row.pending_paise)) : null,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
+                value={`− ${formatRupees(row.amount_paise)}`}
+                onPress={row.sale_id ? () => router.push({ pathname: '/bills/[id]', params: { id: row.sale_id! } }) : undefined}
+              />
             ) : (
               <SummaryRow
                 key={index}
@@ -94,7 +109,7 @@ export function CustomerDetail({ id }: { id: string }) {
       footer={
         customer.data && (
           <>
-            {failed && <AppText color="due">{t('cust.noNumber')}</AppText>}
+            {failed && <AppText color="due">{t('bill.noWhatsapp')}</AppText>}
             <View style={styles.actions}>
               {owes && customer.data.phone && (
                 <View style={styles.action}>

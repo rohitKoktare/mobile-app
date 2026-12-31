@@ -19,19 +19,89 @@ export type Database = {
                   Relationships: [
                     
                   ]
-                },"customer_dues": {
+                },"credit_note_items": {
                   Row: {
-                    "amount_paise": number,"business_id": string,"customer_id": string,"id": number,"kind": Database["public"]['Enums']["due_kind"],"made_at": string,"note": string | null,"payment_id": string | null,"sale_id": string | null,"shop_id": string
+                    "business_id": string,"credit_note_id": string,"id": string,"imei": string | null,"quantity": number,"sale_item_id": string,"shop_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_paise": number,"business_id": string,"customer_id": string,"id"?: never,"kind": Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"sale_id"?: string | null,"shop_id": string
+                    "business_id": string,"credit_note_id": string,"id"?: string,"imei"?: string | null,"quantity": number,"sale_item_id": string,"shop_id": string,"tax_paise": number,"taxable_paise": number,"total_paise": number
                   }
                   Update: {
-                    "amount_paise"?: number,"business_id"?: string,"customer_id"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"sale_id"?: string | null,"shop_id"?: string
+                    "business_id"?: string,"credit_note_id"?: string,"id"?: string,"imei"?: string | null,"quantity"?: number,"sale_item_id"?: string,"shop_id"?: string,"tax_paise"?: number,"taxable_paise"?: number,"total_paise"?: number
                   }
                   Relationships: [
                     {
+      foreignKeyName: "credit_note_items_line_fkey"
+      columns: ["sale_item_id","business_id"]
+isOneToOne: false
+      referencedRelation: "sale_items"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "credit_note_items_note_fkey"
+      columns: ["credit_note_id","business_id"]
+isOneToOne: false
+      referencedRelation: "credit_notes"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "credit_note_items_shop_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"credit_notes": {
+                  Row: {
+                    "business_id": string,"cgst_paise": number,"due_lowered_paise": number,"financial_year": string,"id": string,"issued_at": string,"issued_by": string,"note_number": string,"reason": string,"refund_method": Database["public"]['Enums']["payment_method"] | null,"refund_paise": number,"request_md5": string,"sale_id": string,"sequence": number,"sgst_paise": number,"shop_id": string,"taxable_paise": number,"total_paise": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"cgst_paise": number,"due_lowered_paise": number,"financial_year": string,"id": string,"issued_at"?: string,"issued_by": string,"note_number": string,"reason": string,"refund_method"?: Database["public"]['Enums']["payment_method"] | null,"refund_paise": number,"request_md5": string,"sale_id": string,"sequence": number,"sgst_paise": number,"shop_id": string,"taxable_paise": number,"total_paise": number
+                  }
+                  Update: {
+                    "business_id"?: string,"cgst_paise"?: number,"due_lowered_paise"?: number,"financial_year"?: string,"id"?: string,"issued_at"?: string,"issued_by"?: string,"note_number"?: string,"reason"?: string,"refund_method"?: Database["public"]['Enums']["payment_method"] | null,"refund_paise"?: number,"request_md5"?: string,"sale_id"?: string,"sequence"?: number,"sgst_paise"?: number,"shop_id"?: string,"taxable_paise"?: number,"total_paise"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "credit_notes_sale_fkey"
+      columns: ["sale_id","business_id"]
+isOneToOne: false
+      referencedRelation: "sales"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "credit_notes_shop_fkey"
+      columns: ["shop_id","business_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "credit_notes_staff_fkey"
+      columns: ["issued_by","business_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"customer_dues": {
+                  Row: {
+                    "amount_paise": number,"business_id": string,"credit_note_id": string | null,"customer_id": string,"id": number,"kind": Database["public"]['Enums']["due_kind"],"made_at": string,"note": string | null,"payment_id": string | null,"sale_id": string | null,"shop_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paise": number,"business_id": string,"credit_note_id"?: string | null,"customer_id": string,"id"?: never,"kind": Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"sale_id"?: string | null,"shop_id": string
+                  }
+                  Update: {
+                    "amount_paise"?: number,"business_id"?: string,"credit_note_id"?: string | null,"customer_id"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["due_kind"],"made_at"?: string,"note"?: string | null,"payment_id"?: string | null,"sale_id"?: string | null,"shop_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_dues_credit_note_fkey"
+      columns: ["credit_note_id","business_id"]
+isOneToOne: false
+      referencedRelation: "credit_notes"
+      referencedColumns: ["id","business_id"]
+    },{
       foreignKeyName: "customer_dues_customer_id_business_id_fkey"
       columns: ["customer_id","business_id"]
 isOneToOne: false
@@ -99,17 +169,23 @@ isOneToOne: false
                   ]
                 },"payments": {
                   Row: {
-                    "amount_paise": number,"business_id": string,"customer_id": string | null,"id": string,"method": Database["public"]['Enums']["payment_method"],"received_at": string,"received_by": string | null,"sale_id": string | null,"shop_id": string
+                    "amount_paise": number,"business_id": string,"credit_note_id": string | null,"customer_id": string | null,"id": string,"method": Database["public"]['Enums']["payment_method"],"received_at": string,"received_by": string | null,"sale_id": string | null,"shop_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_paise": number,"business_id": string,"customer_id"?: string | null,"id"?: string,"method": Database["public"]['Enums']["payment_method"],"received_at"?: string,"received_by"?: string | null,"sale_id"?: string | null,"shop_id": string
+                    "amount_paise": number,"business_id": string,"credit_note_id"?: string | null,"customer_id"?: string | null,"id"?: string,"method": Database["public"]['Enums']["payment_method"],"received_at"?: string,"received_by"?: string | null,"sale_id"?: string | null,"shop_id": string
                   }
                   Update: {
-                    "amount_paise"?: number,"business_id"?: string,"customer_id"?: string | null,"id"?: string,"method"?: Database["public"]['Enums']["payment_method"],"received_at"?: string,"received_by"?: string | null,"sale_id"?: string | null,"shop_id"?: string
+                    "amount_paise"?: number,"business_id"?: string,"credit_note_id"?: string | null,"customer_id"?: string | null,"id"?: string,"method"?: Database["public"]['Enums']["payment_method"],"received_at"?: string,"received_by"?: string | null,"sale_id"?: string | null,"shop_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "payments_credit_note_fkey"
+      columns: ["credit_note_id","business_id"]
+isOneToOne: false
+      referencedRelation: "credit_notes"
+      referencedColumns: ["id","business_id"]
+    },{
       foreignKeyName: "payments_customer_id_business_id_fkey"
       columns: ["customer_id","business_id"]
 isOneToOne: false
@@ -383,17 +459,23 @@ isOneToOne: false
                   ]
                 },"stock_movements": {
                   Row: {
-                    "business_id": string,"change": number,"id": number,"made_at": string,"made_by": string | null,"product_id": string,"purchase_id": string | null,"reason": Database["public"]['Enums']["movement_reason"],"sale_id": string | null,"shop_id": string,"unit_id": string | null
+                    "business_id": string,"change": number,"credit_note_id": string | null,"id": number,"made_at": string,"made_by": string | null,"product_id": string,"purchase_id": string | null,"reason": Database["public"]['Enums']["movement_reason"],"sale_id": string | null,"shop_id": string,"unit_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"change": number,"id"?: never,"made_at"?: string,"made_by"?: string | null,"product_id": string,"purchase_id"?: string | null,"reason": Database["public"]['Enums']["movement_reason"],"sale_id"?: string | null,"shop_id": string,"unit_id"?: string | null
+                    "business_id": string,"change": number,"credit_note_id"?: string | null,"id"?: never,"made_at"?: string,"made_by"?: string | null,"product_id": string,"purchase_id"?: string | null,"reason": Database["public"]['Enums']["movement_reason"],"sale_id"?: string | null,"shop_id": string,"unit_id"?: string | null
                   }
                   Update: {
-                    "business_id"?: string,"change"?: number,"id"?: never,"made_at"?: string,"made_by"?: string | null,"product_id"?: string,"purchase_id"?: string | null,"reason"?: Database["public"]['Enums']["movement_reason"],"sale_id"?: string | null,"shop_id"?: string,"unit_id"?: string | null
+                    "business_id"?: string,"change"?: number,"credit_note_id"?: string | null,"id"?: never,"made_at"?: string,"made_by"?: string | null,"product_id"?: string,"purchase_id"?: string | null,"reason"?: Database["public"]['Enums']["movement_reason"],"sale_id"?: string | null,"shop_id"?: string,"unit_id"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "stock_movements_credit_note_fkey"
+      columns: ["credit_note_id","business_id"]
+isOneToOne: false
+      referencedRelation: "credit_notes"
+      referencedColumns: ["id","business_id"]
+    },{
       foreignKeyName: "stock_movements_made_by_business_id_fkey"
       columns: ["made_by","business_id"]
 isOneToOne: false
@@ -576,7 +658,15 @@ isOneToOne: false
                 }
           }
           Views: {
-            "shop_stock": {
+            "gst_register": {
+                  Row: {
+                    "against_day": string | null,"against_number": string | null,"business_id": string | null,"buyer_gstin": string | null,"cgst_paise": number | null,"day": string | null,"doc": string | null,"gst_rate_bp": number | null,"hsn": string | null,"kind": Database["public"]['Enums']["bill_kind"] | null,"number": string | null,"quantity": number | null,"sale_id": string | null,"sgst_paise": number | null,"shop_id": string | null,"taxable_paise": number | null,"total_paise": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"shop_stock": {
                   Row: {
                     "business_id": string | null,"product_id": string | null,"quantity": number | null,"shop_id": string | null
                   }
@@ -592,6 +682,9 @@ isOneToOne: false
                            },
 "cancel_sale":
 { Args: { "p_reason"?: string,"p_sale": string }; Returns: undefined
+                           },
+"create_return":
+{ Args: { "p": Json }; Returns: Json
                            },
 "create_sale":
 { Args: { "p": Json }; Returns: Json
@@ -613,6 +706,11 @@ isOneToOne: false
                            },
 "enter_purchase_cost":
 { Args: { "p": Json }; Returns: undefined
+                           },
+"find_bills":
+{ Args: { "p_shop"?: string,"p_text"?: string }; Returns: {
+              "customer_name": string,"id": string,"invoice_number": string,"returned_paise": number,"sale_item_id": string,"shop_name": string,"sold_at": string,"status": string,"total_paise": number
+            }[]
                            },
 "find_for_sale":
 { Args: { "p_shop": string,"p_text": string }; Returns: {
@@ -642,6 +740,9 @@ isOneToOne: false
 "save_shop":
 { Args: { "p": Json }; Returns: undefined
                            },
+"set_purchase_photo":
+{ Args: { "p": Json }; Returns: undefined
+                           },
 "stock_item":
 { Args: { "p_product": string,"p_shop"?: string }; Returns: Json
                            },
@@ -665,7 +766,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "bill_kind": "simple"|"gst","due_kind": "opening"|"bill"|"payment"|"cancelled"|"correction","movement_reason": "opening"|"purchase"|"sale"|"sale_cancelled"|"customer_return"|"vendor_return"|"transfer_out"|"transfer_in"|"repair_use"|"correction","payment_method": "cash"|"upi"|"card"|"bank","product_kind": "phone"|"accessory","purchase_kind": "vendor_bill"|"opening","sale_status": "done"|"cancelled","staff_role": "owner"|"staff","unit_status": "in_stock"|"sold"|"returned_to_vendor"|"in_transit"
+            "bill_kind": "simple"|"gst","due_kind": "opening"|"bill"|"payment"|"cancelled"|"correction"|"return","movement_reason": "opening"|"purchase"|"sale"|"sale_cancelled"|"customer_return"|"vendor_return"|"transfer_out"|"transfer_in"|"repair_use"|"correction","payment_method": "cash"|"upi"|"card"|"bank","product_kind": "phone"|"accessory","purchase_kind": "vendor_bill"|"opening","sale_status": "done"|"cancelled","staff_role": "owner"|"staff","unit_status": "in_stock"|"sold"|"returned_to_vendor"|"in_transit"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -781,7 +882,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "bill_kind": ["simple", "gst"],"due_kind": ["opening", "bill", "payment", "cancelled", "correction"],"movement_reason": ["opening", "purchase", "sale", "sale_cancelled", "customer_return", "vendor_return", "transfer_out", "transfer_in", "repair_use", "correction"],"payment_method": ["cash", "upi", "card", "bank"],"product_kind": ["phone", "accessory"],"purchase_kind": ["vendor_bill", "opening"],"sale_status": ["done", "cancelled"],"staff_role": ["owner", "staff"],"unit_status": ["in_stock", "sold", "returned_to_vendor", "in_transit"]
+            "bill_kind": ["simple", "gst"],"due_kind": ["opening", "bill", "payment", "cancelled", "correction", "return"],"movement_reason": ["opening", "purchase", "sale", "sale_cancelled", "customer_return", "vendor_return", "transfer_out", "transfer_in", "repair_use", "correction"],"payment_method": ["cash", "upi", "card", "bank"],"product_kind": ["phone", "accessory"],"purchase_kind": ["vendor_bill", "opening"],"sale_status": ["done", "cancelled"],"staff_role": ["owner", "staff"],"unit_status": ["in_stock", "sold", "returned_to_vendor", "in_transit"]
           }
         }
 } as const

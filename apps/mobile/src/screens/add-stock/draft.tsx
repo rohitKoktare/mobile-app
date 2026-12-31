@@ -3,6 +3,7 @@ import { randomUUID } from 'expo-crypto';
 import { createContext, use, useState, type PropsWithChildren } from 'react';
 
 import type { PayMethod } from '@/components/payment-section';
+import type { BillPhoto } from '@/lib/bill-photo';
 import { useShop } from '@/providers/shop';
 
 export type NewProduct = {
@@ -45,7 +46,7 @@ export type Draft = {
   billNumber: string;
   billDate: string;
   withGst: boolean;
-  photo: { id: string; base64: string; mimeType: string } | null;
+  photo: BillPhoto | null;
   items: Item[];
   paid: string;
   method: PayMethod;

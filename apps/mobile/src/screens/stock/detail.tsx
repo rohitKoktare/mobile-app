@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
+import { Button } from '@/components/button';
 import { LoadProblem } from '@/components/load-problem';
 import { Screen } from '@/components/screen';
 import { SummaryRow } from '@/components/summary-row';
@@ -95,7 +96,16 @@ export function StockDetail({ id }: { id: string }) {
       title={item.data?.name ?? t('stk.title')}
       subtitle={item.data ? [item.data.brand, item.data.variant].filter(Boolean).join(', ') || undefined : undefined}
       closeLabel={t('common.back')}
-      onClose={() => router.back()}>
+      onClose={() => router.back()}
+      footer={
+        item.data && (
+          <Button
+            label={t('labels.make')}
+            icon={{ ios: 'barcode', android: 'barcode', web: 'barcode' }}
+            onPress={() => router.push({ pathname: '/labels', params: { items: `${id}:1` } })}
+          />
+        )
+      }>
       {body()}
     </Screen>
   );

@@ -16,6 +16,9 @@ export type HomeSummary = {
   lowStock: number;
   /** Bills staff added that still need a cost. Null for staff. */
   costsWaiting: number | null;
+  /** Credit notes made today, and their total. Sold today stays about today's bills. */
+  returnsPaise: number;
+  returns: number;
 };
 
 export function useHomeSummary(shopId: string | null, ready: boolean) {

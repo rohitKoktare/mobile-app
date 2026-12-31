@@ -25,6 +25,8 @@ export function VendorDetail({ id }: { id: string }) {
 
   const owedPaise = balance.data?.owedPaise ?? 0;
   const owes = owedPaise > 0;
+  const openBill = (purchaseId: string) => () =>
+    router.push({ pathname: '/purchases/[id]', params: { id: purchaseId } });
 
   const body = () => {
     if (vendor.isError) return <LoadProblem error={vendor.error} onRetry={() => void vendor.refetch()} />;
@@ -51,6 +53,7 @@ export function VendorDetail({ id }: { id: string }) {
                 title={row.reference || t('ven.bill')}
                 hint={[formatDay(todayInIndia(new Date(row.at)), language), row.title].filter(Boolean).join(', ')}
                 value={row.amount_paise !== null ? formatRupees(row.amount_paise) : ''}
+                onPress={row.purchase_id ? openBill(row.purchase_id) : undefined}
               />
             ) : (
               <SummaryRow

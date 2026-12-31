@@ -1,6 +1,5 @@
 import { formatDay, parseRupees, purchaseTotals } from '@shop/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
@@ -15,8 +14,9 @@ import { TextField } from '@/components/text-field';
 import { saveError } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
 import { useLanguage } from '@/providers/language';
-import { loadPhoto, loadPurchase } from '@/screens/purchase-costs/queries';
-import { radius, space, useColors } from '@/theme';
+import { loadPurchase } from '@/screens/purchase-costs/queries';
+import { StoredBillPhoto } from '@/screens/purchases/stored-photo';
+import { space, useColors } from '@/theme';
 
 /** The owner fills in what a bill cost, after staff added the stock. */
 export function EnterCost({ id }: { id: string }) {
@@ -25,12 +25,6 @@ export function EnterCost({ id }: { id: string }) {
   const queryClient = useQueryClient();
   const purchase = useQuery({ queryKey: ['purchases', id], queryFn: () => loadPurchase(id) });
   const bill = purchase.data;
-  const [showPhoto, setShowPhoto] = useState(false);
-  const photo = useQuery({
-    queryKey: ['bill-photo', bill?.photo_path],
-    queryFn: () => loadPhoto(bill!.photo_path!),
-    enabled: showPhoto && Boolean(bill?.photo_path),
-  });
   const [withGst, setWithGst] = useState(true);
   const [costs, setCosts] = useState<Record<string, string>>({});
   const [paid, setPaid] = useState('');
@@ -116,18 +110,7 @@ export function EnterCost({ id }: { id: string }) {
           <Button look="main" label={t(save.isPending ? 'stock.saving' : 'costs.save')} busy={save.isPending} onPress={submit} />
         </>
       }>
-      {bill.photo_path && (
-        <Button label={t(showPhoto ? 'costs.hidePhoto' : 'costs.showPhoto')} onPress={() => setShowPhoto(!showPhoto)} />
-      )}
-      {showPhoto && photo.data && (
-        <Image
-          source={photo.data}
-          contentFit="contain"
-          accessibilityLabel={t('stock.photo')}
-          style={[styles.photo, { backgroundColor: colors.surface }]}
-        />
-      )}
-      {showPhoto && photo.isError && <AppText color="due">{t('state.failed')}</AppText>}
+      {isBill && <StoredBillPhoto purchaseId={bill.id} path={bill.photo_path} />}
       {isBill && (
         <Choice
           label={t('item.gst')}
@@ -165,6 +148,5 @@ export function EnterCost({ id }: { id: string }) {
 }
 
 const styles = StyleSheet.create({
-  photo: { width: '100%', height: 420, borderRadius: radius.field },
   product: { borderTopWidth: 1, paddingTop: space.m },
 });

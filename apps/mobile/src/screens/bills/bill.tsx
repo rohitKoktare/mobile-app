@@ -1,3 +1,4 @@
+import { billActions, todayInIndia } from '@shop/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 
@@ -10,13 +11,15 @@ import { supabase } from '@/lib/supabase';
 import { useLanguage } from '@/providers/language';
 import { useShop } from '@/providers/shop';
 import { BillView } from '@/screens/bills/bill-view';
-import { loadBill } from '@/screens/bills/queries';
+import { billForReturn, loadBill, loadCreditNotes } from '@/screens/bills/queries';
 
-export function BillScreen({ id }: { id: string }) {
+/** One saved bill. `line` and `imei` come from a scanned IMEI and are handed on to Return items. */
+export function BillScreen({ id, line, imei }: { id: string; line?: string; imei?: string }) {
   const { t } = useLanguage();
   const { member } = useShop();
   const queryClient = useQueryClient();
   const bill = useQuery({ queryKey: ['sales', id], queryFn: () => loadBill(id) });
+  const notes = useQuery({ queryKey: ['sales', id, 'credit-notes'], queryFn: () => loadCreditNotes(id) });
   const cancel = useMutation({
     networkMode: 'always',
     mutationFn: async () => {
@@ -24,13 +27,28 @@ export function BillScreen({ id }: { id: string }) {
     },
     onSuccess: () => queryClient.invalidateQueries(),
   });
-  const canCancel = member?.role === 'owner' && bill.data?.status === 'done';
+  const actions =
+    bill.data && notes.data && member
+      ? billActions(billForReturn(bill.data, notes.data), member.role, todayInIndia())
+      : null;
 
   return (
-    <Screen title={t('msg.bill')} closeLabel={t('common.back')} onClose={() => router.back()}>
+    <Screen
+      title={t('msg.bill')}
+      closeLabel={t('common.back')}
+      onClose={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
       <BillView id={id} />
+      {actions?.canReturn && (
+        <Button
+          label={t('bill.return')}
+          onPress={() => router.push({ pathname: '/bills/return', params: { id, line, imei } })}
+        />
+      )}
+      {actions?.returnBlock && (
+        <AppText color="textMuted">{t(actions.returnBlock === 'tooLate' ? 'bill.tooLate' : 'bill.askOwner')}</AppText>
+      )}
       {cancel.isError && <AppText color="due">{t(saveError(cancel.error).key)}</AppText>}
-      {canCancel && (
+      {actions?.canCancel && (
         <Button
           label={t('bill.cancel')}
           busy={cancel.isPending}

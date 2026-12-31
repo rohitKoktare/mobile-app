@@ -80,8 +80,11 @@ function Screens() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="new-bill" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="add-stock" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="labels" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="bills/index" />
           <Stack.Screen name="bills/[id]" />
+          <Stack.Screen name="bills/return" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="credit-notes/[id]" />
           <Stack.Screen name="customers/[id]" />
           <Stack.Screen name="customers/pay" />
           <Stack.Screen name="customers/report" />
@@ -92,6 +95,7 @@ function Screens() {
           <Stack.Screen name="settings/shop" />
           <Stack.Screen name="purchase-costs/index" />
           <Stack.Screen name="purchase-costs/[id]" />
+          <Stack.Screen name="purchases/[id]" />
           <Stack.Screen name="account" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.6, 1] }} />
         </Stack.Protected>
         <Stack.Protected guard={status === 'signedOut'}>

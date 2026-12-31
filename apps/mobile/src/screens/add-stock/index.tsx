@@ -1,7 +1,6 @@
 import { formatRupees, type TextKey } from '@shop/shared';
+import { Image } from 'expo-image';
 import { router, usePreventRemove } from 'expo-router';
-import * as ImagePicker from 'expo-image-picker';
-import { randomUUID } from 'expo-crypto';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -10,6 +9,7 @@ import { Button } from '@/components/button';
 import { Choice } from '@/components/choice';
 import { DateField } from '@/components/date-field';
 import { PaymentSection, readPaid } from '@/components/payment-section';
+import { PhotoButtons } from '@/components/photo-buttons';
 import { Screen } from '@/components/screen';
 import { SummaryRow } from '@/components/summary-row';
 import { TextField } from '@/components/text-field';
@@ -29,7 +29,6 @@ export function AddStock() {
   const save = useSaveStock();
   const [saved, setSaved] = useState<SavedStock | null>(null);
   const [tried, setTried] = useState(false);
-  const [cameraRefused, setCameraRefused] = useState(false);
 
   const isOwner = member?.role === 'owner';
   const isBill = draft.kind === 'vendor_bill';
@@ -48,6 +47,10 @@ export function AddStock() {
       <Saved
         result={saved}
         isOwner={isOwner}
+        labelItems={draft.items
+          .filter((item) => item.kind === 'accessory' && !item.hasBarcode)
+          .map((item) => `${item.productId}:${item.quantity}`)
+          .join(',')}
         onMore={() => {
           startAgain();
           setTried(false);
@@ -72,19 +75,9 @@ export function AddStock() {
     if (!missing) save.mutate(draft, { onSuccess: setSaved });
   };
 
-  const takePhoto = async () => {
-    const { granted } = await ImagePicker.requestCameraPermissionsAsync();
-    setCameraRefused(!granted);
-    if (!granted) return;
-    const result = await ImagePicker.launchCameraAsync({ base64: true, quality: 0.5 });
-    const photo = result.assets?.[0];
-    if (!photo?.base64) return;
-    change({ photo: { id: randomUUID(), base64: photo.base64, mimeType: photo.mimeType ?? 'image/jpeg' } });
-  };
-
   const failure = save.isError ? saveError(save.error) : null;
   // Shown only after trying to save, and gone as soon as it is fixed.
-  const problem = tried && missing ? missing : cameraRefused ? 'camera.ask' : null;
+  const problem = tried && missing ? missing : null;
   const shops = member?.shops ?? [];
 
   return (
@@ -101,21 +94,12 @@ export function AddStock() {
               {!problem && failure?.detail ? ` ${failure.detail}` : ''}
             </AppText>
           )}
-          <View style={styles.actions}>
-            {isBill && (
-              <View style={styles.half}>
-                <Button label={t(draft.photo ? 'stock.photoAdded' : 'stock.photo')} onPress={() => void takePhoto()} />
-              </View>
-            )}
-            <View style={styles.half}>
-              <Button
-                look="main"
-                label={t(save.isPending ? 'stock.saving' : 'stock.save')}
-                busy={save.isPending}
-                onPress={submit}
-              />
-            </View>
-          </View>
+          <Button
+            look="main"
+            label={t(save.isPending ? 'stock.saving' : 'stock.save')}
+            busy={save.isPending}
+            onPress={submit}
+          />
         </>
       }>
       {isOwner && shops.length > 1 && (
@@ -179,6 +163,29 @@ export function AddStock() {
               ]}
             />
           )}
+          <View style={styles.field}>
+            <AppText variant="label">{t('stock.photo')}</AppText>
+            {draft.photo ? (
+              <View style={styles.photoRow}>
+                <Image
+                  source={{ uri: draft.photo.uri }}
+                  contentFit="cover"
+                  accessible
+                  accessibilityLabel={t('stock.photo')}
+                  style={[styles.thumb, { backgroundColor: colors.surface, borderColor: colors.fieldBorder }]}
+                />
+                <View style={styles.photoSide}>
+                  <AppText color="textMuted" accessibilityLiveRegion="polite">
+                    {t('stock.photoAdded')}
+                  </AppText>
+                  {/* The save already took this photo; removing it now would only look like it worked. */}
+                  {!save.isPending && <Button label={t('photo.remove')} onPress={() => change({ photo: null })} />}
+                </View>
+              </View>
+            ) : (
+              <PhotoButtons onPhoto={(photo) => change({ photo })} busy={save.isPending} />
+            )}
+          </View>
         </View>
       ) : (
         <AppText color="textMuted">{t('stock.openingHint')}</AppText>
@@ -242,7 +249,13 @@ function describe(item: Item, count: ReturnType<typeof useLanguage>['count']): s
   return needsLabels ? `${amount}, ${count(n, 'labels')}` : amount;
 }
 
-function Saved({ result, isOwner, onMore }: { result: SavedStock; isOwner: boolean; onMore: () => void }) {
+function Saved({ result, isOwner, labelItems, onMore }: {
+  result: SavedStock;
+  isOwner: boolean;
+  /** "productId:count,…" for the items that need our own label. */
+  labelItems: string;
+  onMore: () => void;
+}) {
   const { t, count } = useLanguage();
   return (
     <Screen
@@ -258,9 +271,18 @@ function Saved({ result, isOwner, onMore }: { result: SavedStock; isOwner: boole
       <View style={styles.saved} accessibilityLiveRegion="polite">
         <AppText variant="title">{count(result.pieces, 'pieces')}</AppText>
         {result.labels > 0 && (
-          <AppText>
-            {count(result.labels, 'labels')}. {t('stock.printLabels')}
-          </AppText>
+          <>
+            <AppText>
+              {count(result.labels, 'labels')}. {t('stock.printLabels')}
+            </AppText>
+            {labelItems !== '' && (
+              <Button
+                label={t('labels.make')}
+                icon={{ ios: 'barcode', android: 'barcode', web: 'barcode' }}
+                onPress={() => router.push({ pathname: '/labels', params: { items: labelItems } })}
+              />
+            )}
+          </>
         )}
         {result.costMissing && <AppText color="textMuted">{t(isOwner ? 'costs.title' : 'stock.ownerCost')}</AppText>}
       </View>
@@ -274,7 +296,9 @@ const styles = StyleSheet.create({
   field: { gap: space.xs },
   box: { minHeight: 56, borderWidth: 1, borderRadius: radius.field, paddingHorizontal: space.l, justifyContent: 'center' },
   pair: { flexDirection: 'row', gap: 10 },
-  actions: { flexDirection: 'row', gap: 10 },
   half: { flex: 1 },
+  photoRow: { flexDirection: 'row', gap: space.m, alignItems: 'center' },
+  thumb: { width: 96, height: 128, borderRadius: radius.field, borderWidth: 1 },
+  photoSide: { flex: 1, gap: space.s },
   saved: { flex: 1, justifyContent: 'center', gap: space.s },
 });

@@ -1,6 +1,7 @@
 export type { Database } from './database';
 export * from './codes';
 export * from './dates';
+export * from './label';
 export * from './message';
 export * from './money';
 export * from './phone';

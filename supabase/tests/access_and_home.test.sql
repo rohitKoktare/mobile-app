@@ -94,7 +94,7 @@ select throws_ok($$insert into payments (business_id, shop_id, sale_id, method, 
   '42501', null, 'staff: cannot add a payment directly');
 select throws_ok('update staff set role = ''owner''', '42501', null, 'staff: cannot make themselves an owner');
 select is(home_summary('00000000-0000-4000-8000-000000000001')::jsonb,
-  '{"soldPaise":100000,"bills":1,"cashPaise":40000,"upiCardPaise":30000,"pendingPaise":30000,"customersOwePaise":30000,"customersOwing":1,"vendorsOwedPaise":null,"vendorsOwed":null,"lowStock":1,"costsWaiting":null}'::jsonb,
+  '{"soldPaise":100000,"bills":1,"cashPaise":40000,"upiCardPaise":30000,"pendingPaise":30000,"returnsPaise":0,"returns":0,"customersOwePaise":30000,"customersOwing":1,"vendorsOwedPaise":null,"vendorsOwed":null,"lowStock":1,"costsWaiting":null}'::jsonb,
   'staff: Home numbers, without vendor amounts');
 select is((home_summary()->>'soldPaise')::bigint, 100000::bigint, 'staff: asking for all shops still gives only their own');
 select is((home_summary('00000000-0000-4000-8000-000000000002')->>'soldPaise')::bigint, 0::bigint, 'staff: another shop''s Home is empty');

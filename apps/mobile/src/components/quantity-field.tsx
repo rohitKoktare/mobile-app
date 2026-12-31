@@ -10,20 +10,27 @@ export function readWhole(typed: string): number | null {
   return /^\d{1,5}$/.test(typed.trim()) ? Number(typed) : null;
 }
 
-/** "How many?" with one-less and one-more buttons. */
-export function QuantityField({ value, onChange, error }: {
+/**
+ * "How many?" with one-less and one-more buttons, which stay within `min` and `max`.
+ * `item` names what is counted, for screen readers in a list.
+ */
+export function QuantityField({ value, onChange, error, item, min = 1, max = 99999 }: {
   value: string;
   onChange: (typed: string) => void;
   error?: string | null;
+  item?: string;
+  min?: number;
+  max?: number;
 }) {
   const { t } = useLanguage();
-  const step = (by: number) => onChange(String(Math.max(1, (readWhole(value) ?? 0) + by)));
+  const step = (by: number) => onChange(String(Math.min(max, Math.max(min, (readWhole(value) ?? 0) + by))));
   return (
     <View style={styles.row}>
       <StepButton label={t('item.less')} sign="−" onPress={() => step(-1)} />
       <View style={styles.grow}>
         <TextField
           label={t('item.quantity')}
+          accessibilityLabel={item ? `${item}, ${t('item.quantity')}` : undefined}
           value={value}
           onChangeText={onChange}
           keyboardType="number-pad"

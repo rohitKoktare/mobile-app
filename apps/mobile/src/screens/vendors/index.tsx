@@ -75,6 +75,20 @@ export function Money() {
           {summary && (
             <>
               <SummaryRow title={t('money.sold')} hint={count(summary.bills, 'bills')} value={formatRupees(summary.salesPaise)} />
+              {summary.returns > 0 && (
+                <SummaryRow
+                  title={t('money.returns')}
+                  hint={[
+                    count(summary.returns, 'creditNotes'),
+                    summary.paidBackPaise > 0
+                      ? t('money.paidBack').replace('{amount}', formatRupees(summary.paidBackPaise))
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+                  value={`− ${formatRupees(summary.returnsPaise)}`}
+                />
+              )}
               <SummaryRow title={t('money.cashIn')} hint="" value={formatRupees(summary.cashPaise)} />
               <SummaryRow title={t('money.digitalIn')} hint="" value={formatRupees(summary.digitalPaise)} />
               {summary.vendorPaidPaise !== null && (

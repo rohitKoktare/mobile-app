@@ -37,6 +37,7 @@ export function CustomerReport() {
   const [message, setMessage] = useState('');
   const [exporting, setExporting] = useState(false);
   const [exportProblem, setExportProblem] = useState<'failed' | 'unavailable' | null>(null);
+  const [noWhatsapp, setNoWhatsapp] = useState(false);
 
   const from = range === 'custom' ? customFrom : addMonths(today, range === 'month' ? -1 : -3);
   const to = range === 'custom' ? customTo : today;
@@ -160,6 +161,7 @@ export function CustomerReport() {
           {skipped > 0 ? `, ${t('rpt.skippedNoConsent').replace('{n}', String(skipped))}` : ''}
         </AppText>
       )}
+      {noWhatsapp && <AppText color="due">{t('bill.noWhatsapp')}</AppText>}
       <View>
         {rows.map((row) => (
           <ReportRow
@@ -168,7 +170,14 @@ export function CustomerReport() {
             hint={`${count(row.orders, 'bills')}, ${count(row.pieces, 'pieces')}`}
             value={formatRupees(row.spent_paise)}
             note={row.consent ? (canSend ? t('rpt.tapToMessage') : '') : t('rpt.noConsent')}
-            onPress={row.consent && canSend ? () => void openPromo(row.phone, message.trim()) : undefined}
+            onPress={
+              row.consent && canSend
+                ? () => {
+                    setNoWhatsapp(false);
+                    openPromo(row.phone, message.trim()).catch(() => setNoWhatsapp(true));
+                  }
+                : undefined
+            }
           />
         ))}
       </View>
