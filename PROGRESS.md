@@ -1,6 +1,6 @@
 # Progress
 
-Status as of 2026-12-29. Target: billing live in one shop within a month.
+Status as of 2026-12-31. Target: billing live in one shop within a month.
 
 This tracks what is built and tested, what is left, and where WhatsApp stands. For *how* things
 look and behave see [MOBILE-DESIGN.md](MOBILE-DESIGN.md); for the build order see the plan.
@@ -8,10 +8,11 @@ look and behave see [MOBILE-DESIGN.md](MOBILE-DESIGN.md); for the build order se
 ## Where we are
 Milestone 1 (stock) and most of milestone 2 (selling) are built and tested on the demo shop.
 The app reads the database directly and every save goes through its own atomic database function.
-Health right now: database tests 202 pass (9 files), unit tests 11 pass, lint clean, type-check clean,
-Android export clean. Each screen below was checked in a browser against the demo data, and the demo
-data was restored after any check that wrote to it. Latest round (Stock sort and the Customer report)
-is committed and pushed to `origin/master`.
+Health right now: database tests 304 pass (11 files), unit tests 21 pass, lint clean, type-check clean.
+Each screen below was checked in a browser; checks that write data run on a throwaway test business so
+the demo shop stays as it is. Latest round: vendor bill photos (camera or gallery, view and replace later),
+label making (PDF / PNG), and returns with credit notes. The round before (Stock sort and the Customer
+report) is on `origin/master`.
 
 ## Done — screens
 | Screen | What it does |
@@ -20,10 +21,13 @@ is committed and pushed to `origin/master`.
 | Home | Shop in view, today's total, pending total, quick entries to New bill, Add stock, Bills, Purchase costs. |
 | Account sheet | Switch shop (owner), change language, sign out, and (owner) open Business & shops. |
 | New bill | Scan or find items, simple bill or GST invoice, split payment (cash / UPI / card / due), price edits per the rules. |
-| Bills | Bills list and one bill; WhatsApp the bill; owner can cancel (never delete). |
-| Add stock | Vendor, find/scan item, phones by IMEI and accessories by quantity; staff add with no cost. |
-| Purchase costs | Owner fills in the cost of bills staff added, so cost and profit stay owner-only. |
+| Bills | Bills list with search (number, mobile, IMEI, credit note) and one bill; WhatsApp the bill; owner can cancel in the bill's own month (never delete). |
+| Returns + credit note | Take items back on a bill: staff accessories within 7 days, the owner anything; phones need the same IMEI. The value lowers what the customer owes first, the rest is paid back (cash / UPI / card). Each return is a numbered credit note (`S1/26-27/C0001`) with the GST split, sent on WhatsApp. Shown on the bill, Home, Money and the customer. |
+| Add stock | Vendor, find/scan item, phones by IMEI and accessories by quantity; staff add with no cost. Bill photo from the camera or the gallery, with a preview. |
+| Purchase costs | Owner fills in the cost of bills staff added, so cost and profit stay owner-only. Shows the bill photo, or lets the owner add one. |
+| Vendor bill | Owner only: one costed vendor bill with its items, total and photo (add or replace the photo). Opened from a vendor's history. |
 | Stock (tab) + item | Stock levels per shop and grand total, low-stock in red, search, Name / Low stock first sort; an item shows stock, IMEIs, and movements. |
+| Labels | Price and Code 128 barcode labels at 50 × 25, 38 × 25 or 40 × 30 mm: a PDF with every label (one per page) or a PNG of one. From an item or right after Add stock. |
 | Customers (tab) + customer | Customers and what they owe; a customer shows balance, history, Remind and Take payment. |
 | Customer report | Owner only: who bought what in a date range (or by product), a common WhatsApp message to consented customers, CSV export. |
 | Money (tab) | Cash summary (Today / This month: sold, cash in, UPI and card in, vendor payouts owner-only) + vendor dues. |
@@ -39,19 +43,36 @@ is committed and pushed to `origin/master`.
 - Money is whole paise. Saves carry a phone-made id, so a repeat after a dropped connection is saved once.
 - Taking a payment is one function; it credits the shop chosen, or the shop owed most.
 - Bills are cancelled, never deleted; invoice numbers run in sequence per shop per financial year.
+- A return is one function: credit note, stock back, due lowered first, then money back. Credit notes are
+  never changed or deleted; the GST given back on a line adds up exactly to what the bill charged.
+- No cancel once something came back, and cancel only in the bill's own month.
 - English and Marathi throughout; larger text, safe areas, light and dark mode.
 
 ## Pending
 **Still inside milestone 2 (before go-live)**
 - Thermal receipt printing at the counter — needs an Expo development build (does not work in Expo Go);
   Marathi on cheap thermal printers likely has to print as an image. Not started.
-- Returns and refunds on a bill (cancel is done; partial return is not).
-- A real-phone trial in one shop with both printers, then the other shops.
-- Accountant sign-off on bill formats, HSN codes and used-phone tax treatment.
+- Staff management: add or switch off a staff login and reset a password. Today staff logins are made by
+  hand in the database; this needs a Supabase Edge Function (login accounts cannot be made from SQL).
+- Going live: hosted Supabase with backups, and an Android build through EAS (also needed for printing).
+- A real-phone trial in one shop with both printers, then the other shops. Labels need one test print on
+  the shop's label printer to confirm the size and that its scanner reads them.
+- Accountant sign-off on bill formats, HSN codes and used-phone tax treatment, and on credit notes
+  (a B2B credit note may need an e-invoice IRN above ₹5 crore turnover; a month with only returns can make
+  the B2C total negative).
+- Cancelling a bill after a later Take payment can leave the customer's balance below zero; to be fixed by
+  limiting what the cancel gives back, or refusing it.
+
+**Known limits, accepted for now**
+- If Android closes the app while the camera or gallery is open (low memory), the photo and the Add stock
+  list are lost and must be added again.
+- A transparent PNG chosen as a bill photo turns black where it was clear (bills are photos, so rare).
+- `react-native-svg` (for labels) pulls in a CSS parser that `npm audit` flags for slowness on huge
+  untrusted documents. The app only draws small labels it makes itself, so it is not exposed.
 
 **Dashboard (laptop) — not started**
 - `apps/dashboard` (React + Vite) does not exist yet.
-- Label printing: QR/barcode generation and batch labels from the laptop (USB label printer).
+- Label printing is now in the phone app (PDF / PNG). The laptop can print those files for now.
 - Reports: sales, GST, profit. Staff management. CSV/Excel import of opening stock and dues.
 
 **Milestone 3 (after go-live)**
@@ -69,6 +90,8 @@ presses send. No paid WhatsApp API and no automatic sending.
 **Working now**
 - Bill message — a simple bill or a full GST invoice written out, opened to the customer's number via a
   `wa.me` link. (`billMessage` in shared, `bills/whatsapp.ts`.)
+- Credit note — what came back, the GST split and the GSTIN (always, as GST rules ask for a credit note),
+  what came off the pending amount and what was paid back. (`creditNoteMessage`, `credit-notes/whatsapp.ts`.)
 - Udhaar reminder — a gentle "you have ₹… pending" message to the customer, from their screen.
   (`reminderMessage` in shared, `customers/whatsapp.ts`.)
 - Promotions — a common message from the Customer report screen (owner only), tap-to-send to every

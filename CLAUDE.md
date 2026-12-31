@@ -42,6 +42,12 @@ Laptop dashboard: reports, label printing, staff.
 - GST is worked out per line: CGST = SGST = half, rounded. `create_sale` and `saleTotals` must stay the same.
 - Taking a payment (`take_payment`) is one function: money in and a balance-lowering due, together.
   It credits the shop given, or (owner, all shops) the shop the customer owes the most.
+- A return (`create_return`) is one function: credit note, stock back, due lowered first, then money back.
+  The bill never changes.
+- Credit notes have their own numbers per shop per financial year (`S1/26-27/C0001`) and are never changed
+  or deleted. GST per line is what the bill charged minus what it would charge for what is kept
+  (`returnTotals` = `create_return`).
+- No cancel after a return, and no return after a cancel. Cancel only in the bill's own month.
 - WhatsApp is tap-to-send with a `wa.me` link. Promotions only with recorded consent.
 
 ## App rules
