@@ -32,6 +32,10 @@ const known: Record<string, TextKey> = {
   too_many: 'error.tooMany',
   imei_mismatch: 'error.imeiMismatch',
   not_sold: 'error.notSold',
+  phone_used: 'error.phoneUsed',
+  staff_saved: 'error.staffSaved',
+  weak_password: 'error.weakPassword',
+  bad_mobile: 'signIn.badMobile',
 };
 
 /** Errors that name the item or IMEI they are about. */

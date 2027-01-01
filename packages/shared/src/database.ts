@@ -677,11 +677,17 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "add_stock":
+            "add_staff":
+{ Args: { "p": Json,"p_by": string,"p_user": string }; Returns: string
+                           },
+"add_stock":
 { Args: { "p": Json }; Returns: Json
                            },
 "cancel_sale":
 { Args: { "p_reason"?: string,"p_sale": string }; Returns: undefined
+                           },
+"check_new_staff":
+{ Args: { "p": Json,"p_by": string }; Returns: Json
                            },
 "create_return":
 { Args: { "p": Json }; Returns: Json
@@ -740,8 +746,17 @@ isOneToOne: false
 "save_shop":
 { Args: { "p": Json }; Returns: undefined
                            },
+"save_staff":
+{ Args: { "p": Json }; Returns: undefined
+                           },
 "set_purchase_photo":
 { Args: { "p": Json }; Returns: undefined
+                           },
+"set_staff_active":
+{ Args: { "p_active": boolean,"p_staff": string }; Returns: undefined
+                           },
+"staff_login":
+{ Args: { "p_by": string,"p_staff": string }; Returns: string
                            },
 "stock_item":
 { Args: { "p_product": string,"p_shop"?: string }; Returns: Json

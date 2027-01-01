@@ -33,6 +33,7 @@ src/app/
   purchases/[id]               one costed vendor bill, read-only, with its photo (owner); from vendors/[id]
   labels                       full screen: price and barcode labels as PDF / PNG; from stock/[id] and Add stock's Saved screen
   settings/                    owner only: business name + GSTIN; push settings/shop (one shop's details)
+  staff/                       owner only: staff list, Add staff, and one person; from the account sheet
 entry points: New bill and Add stock from Home; shop, sign out and language from the Home header
 android back: normal, except the three confirmations above
 ```
@@ -139,6 +140,14 @@ Reached from the account sheet (the shop-name button on Home); staff never see t
 GSTIN is checked for the 15-character format before saving and is only needed for GST invoices. Below,
 a list of the shops; each opens a "Shop details" screen for its name, address and phone. The invoice
 code is shown there but locked, with a note that it is fixed once bills are made.
+
+## Staff (owner only)
+Reached from the account sheet. The list shows each person's shop and number, those switched off last; owners
+are not in it. "Add staff" asks for name, mobile, shop (never guessed when there is more than one) and a
+password. Passwords here are shown as typed, because the owner has to tell them to the person.
+One person's screen has three parts that save by themselves, each with its own outline button and note:
+details, new password, and switching the login off (asks first) or on. Nobody is ever deleted, so old bills
+keep their maker. The mobile number is the login and is locked.
 
 ## Colour
 | Use | Light | Dark |

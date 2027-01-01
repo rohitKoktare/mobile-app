@@ -30,9 +30,10 @@ development build), against the demo shop on the builder's laptop.
 | [Labels (PDF / PNG)](#lb-labels-pdf--png) | LB-… | 16 | 5 | 7 | 4 |
 | [Customers, Take payment and the Customer report](#cu-customers-take-payment-and-the-customer-report) | CU-… | 44 | 17 | 19 | 8 |
 | [Settings](#se-settings) | SE-… | 37 | 16 | 10 | 11 |
-| **All** | | **378** | **164** | **151** | **63** |
+| [Staff](#sf-staff) | SF-… | 11 | 7 | 3 | 1 |
+| **All** | | **389** | **171** | **154** | **64** |
 
-**Smoke test (all P1):** GEN-01, GEN-02, GEN-06, GEN-12, GEN-16, GEN-18, GEN-23, GEN-24, GEN-25, GEN-28, GEN-29, GEN-44, GEN-X01, GEN-X02, GEN-X03, HMV-01, HMV-02, HMV-03, HMV-04, HMV-05, HMV-07, HMV-13, HMV-14, HMV-15, HMV-16, HMV-20, HMV-22, HMV-25, HMV-26, HMV-27, HMV-28, HMV-29, HMV-30, HMV-33, NB-01, NB-02, NB-03, NB-04, NB-05, NB-11, NB-12, NB-13, NB-14, NB-15, NB-16, NB-18, NB-19, NB-20, NB-22, NB-23, NB-24, NB-25, NB-27, NB-33, NB-34, NB-35, NB-36, NB-37, NB-38, NB-41, BL-01, BL-02, BL-03, BL-04, BL-05, BL-06, BL-07, BL-09, BL-11, BL-12, BL-13, BL-14, BL-15, BL-16, BL-17, BL-18, BL-19, BL-20, BL-21, RT-01, RT-02, RT-03, RT-04, RT-06, RT-11, RT-12, AS-01, AS-02, AS-03, AS-05, AS-06, AS-07, AS-08, AS-09, AS-11, AS-14, AS-18, AS-19, AS-20, AS-22, AS-23, AS-24, AS-25, AS-27, AS-28, AS-X03, ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, ST-07, ST-09, ST-10, ST-14, ST-16, ST-17, ST-19, ST-20, ST-21, ST-22, ST-23, ST-24, ST-25, ST-26, LB-01, LB-02, LB-03, LB-04, LB-12, CU-01, CU-02, CU-03, CU-06, CU-13, CU-14, CU-15, CU-16, CU-17, CU-18, CU-21, CU-22, CU-27, CU-29, CU-30, CU-34, CU-37, SE-01, SE-02, SE-04, SE-05, SE-07, SE-08, SE-11, SE-12, SE-14, SE-15, SE-17, SE-18, SE-21, SE-22, SE-28, SE-29.
+**Smoke test (all P1):** GEN-01, GEN-02, GEN-06, GEN-12, GEN-16, GEN-18, GEN-23, GEN-24, GEN-25, GEN-28, GEN-29, GEN-44, GEN-X01, GEN-X02, GEN-X03, HMV-01, HMV-02, HMV-03, HMV-04, HMV-05, HMV-07, HMV-13, HMV-14, HMV-15, HMV-16, HMV-20, HMV-22, HMV-25, HMV-26, HMV-27, HMV-28, HMV-29, HMV-30, HMV-33, NB-01, NB-02, NB-03, NB-04, NB-05, NB-11, NB-12, NB-13, NB-14, NB-15, NB-16, NB-18, NB-19, NB-20, NB-22, NB-23, NB-24, NB-25, NB-27, NB-33, NB-34, NB-35, NB-36, NB-37, NB-38, NB-41, BL-01, BL-02, BL-03, BL-04, BL-05, BL-06, BL-07, BL-09, BL-11, BL-12, BL-13, BL-14, BL-15, BL-16, BL-17, BL-18, BL-19, BL-20, BL-21, RT-01, RT-02, RT-03, RT-04, RT-06, RT-11, RT-12, AS-01, AS-02, AS-03, AS-05, AS-06, AS-07, AS-08, AS-09, AS-11, AS-14, AS-18, AS-19, AS-20, AS-22, AS-23, AS-24, AS-25, AS-27, AS-28, AS-X03, ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, ST-07, ST-09, ST-10, ST-14, ST-16, ST-17, ST-19, ST-20, ST-21, ST-22, ST-23, ST-24, ST-25, ST-26, LB-01, LB-02, LB-03, LB-04, LB-12, CU-01, CU-02, CU-03, CU-06, CU-13, CU-14, CU-15, CU-16, CU-17, CU-18, CU-21, CU-22, CU-27, CU-29, CU-30, CU-34, CU-37, SE-01, SE-02, SE-04, SE-05, SE-07, SE-08, SE-11, SE-12, SE-14, SE-15, SE-17, SE-18, SE-21, SE-22, SE-28, SE-29, SF-01, SF-02, SF-03, SF-05, SF-07, SF-08, SF-09.
 
 ## GEN Sign in, account, roles and app-wide behaviour
 
@@ -290,7 +291,7 @@ development build), against the demo shop on the builder's laptop.
 3. Tap "Business & shops".
 4. Tap "Back" at the top right.
 
-**Expected:** Step 1: a sheet rises over Home, about 60% of the screen tall. Title "Shop and login", then "Demo Owner, Owner". Choices: "Shop 1" in blue with a check mark, "Shop 2", "All shops". Buttons: "Business & shops", "Sign out", "Close". The sheet has no language control; language is changed with "EN / मराठी" in the Home header. Step 2: the sheet can grow to full height. Step 3: the "Business & shops" screen opens with "Business name" Demo Mobiles, "GSTIN" 27AAAAA0000A1Z5, and under "Shops" the rows Shop 1 (S1) and Shop 2 (S2). Step 4: goes back with no blank or frozen screen.
+**Expected:** Step 1: a sheet rises over Home, about 60% of the screen tall. Title "Shop and login", then "Demo Owner, Owner". Choices: "Shop 1" in blue with a check mark, "Shop 2", "All shops". Buttons: "Business & shops", "Staff", "Sign out", "Close". The sheet has no language control; language is changed with "EN / मराठी" in the Home header. Step 2: the sheet can grow to full height. Step 3: the "Business & shops" screen opens with "Business name" Demo Mobiles, "GSTIN" 27AAAAA0000A1Z5, and under "Shops" the rows Shop 1 (S1) and Shop 2 (S2). Step 4: goes back with no blank or frozen screen.
 
 **Automated:** manual
 
@@ -718,7 +719,7 @@ development build), against the demo shop on the builder's laptop.
 3. Tap 'Shop 2' in the header, then tap 'All shops'.
 4. Force-close the app and open it again.
 
-**Expected:** Step 1: the sheet 'Shop and login' shows 'Demo Owner, Owner', then 'Shop 1' (ticked), 'Shop 2' and 'All shops', with the buttons 'Business & shops', 'Sign out' and 'Close'. Step 2: the sheet closes and the header shows 'Shop 2'. Sold today is ₹0 with 'No bills yet today' and no bar. 'Customers owe you' is ₹1,500 / '1 customer'. 'You owe vendors' is ₹0 / '0 vendors'. 'Running low' is '0 items'. Step 3: the header shows 'All shops'. Sold today is ₹48,250 (Cash ₹18,400, UPI and card ₹21,850, Pending ₹8,000). 'Customers owe you' is ₹63,800 / '14 customers': Santosh Mane owes both shops but is counted once. 'You owe vendors' is ₹1,18,202 / '3 vendors'. 'Running low' is '6 items'. Step 4: the app opens on 'All shops' again, because the choice is remembered.
+**Expected:** Step 1: the sheet 'Shop and login' shows 'Demo Owner, Owner', then 'Shop 1' (ticked), 'Shop 2' and 'All shops', with the buttons 'Business & shops', 'Staff', 'Sign out' and 'Close'. Step 2: the sheet closes and the header shows 'Shop 2'. Sold today is ₹0 with 'No bills yet today' and no bar. 'Customers owe you' is ₹1,500 / '1 customer'. 'You owe vendors' is ₹0 / '0 vendors'. 'Running low' is '0 items'. Step 3: the header shows 'All shops'. Sold today is ₹48,250 (Cash ₹18,400, UPI and card ₹21,850, Pending ₹8,000). 'Customers owe you' is ₹63,800 / '14 customers': Santosh Mane owes both shops but is counted once. 'You owe vendors' is ₹1,18,202 / '3 vendors'. 'Running low' is '6 items'. Step 4: the app opens on 'All shops' again, because the choice is remembered.
 
 **Automated:** supabase/tests/access_and_home.test.sql
 
@@ -4605,7 +4606,7 @@ development build), against the demo shop on the builder's laptop.
 2. Check the rows and buttons on the "Shop and login" sheet.
 3. Tap "Business & shops".
 
-**Expected:** The sheet shows "Demo Owner, Owner", the rows "Shop 1", "Shop 2" and "All shops", and the buttons "Business & shops", "Sign out" and "Close". After the tap a spinner shows briefly. Then the "Business & shops" screen opens with "Back" at the top right. It has a "Business" section with "Business name" = Demo Mobiles, "GSTIN" = 27AAAAA0000A1Z5, the note "Needed for GST invoices" and a "Save business" button. Below that, "Shops" lists "Shop 1" (with "S1" under it) and "Shop 2" (with "S2"), each with a chevron. No cost, profit or staff details appear.
+**Expected:** The sheet shows "Demo Owner, Owner", the rows "Shop 1", "Shop 2" and "All shops", and the buttons "Business & shops", "Staff", "Sign out" and "Close". After the tap a spinner shows briefly. Then the "Business & shops" screen opens with "Back" at the top right. It has a "Business" section with "Business name" = Demo Mobiles, "GSTIN" = 27AAAAA0000A1Z5, the note "Needed for GST invoices" and a "Save business" button. Below that, "Shops" lists "Shop 1" (with "S1" under it) and "Shop 2" (with "S2"), each with a chevron. No cost, profit or staff details appear.
 
 **Automated:** manual
 
@@ -5051,3 +5052,131 @@ development build), against the demo shop on the builder's laptop.
 **Expected:** After 'Saved', the label preview and PDF show 'Demo Mobiles Pune' next to the price, shortened if the label has no room, with no restart needed. After the name is changed back, labels show 'Demo Mobiles' again. The cost never appears.
 
 **Automated:** supabase/tests/settings.test.sql
+
+## SF Staff
+
+### SF-01 Owner opens the Staff list
+**Who:** owner · **Priority:** P1 · **Kind:** functional  
+**Before you start:** Demo data freshly reloaded. Signed in as owner 9000000001.
+
+1. On Home, tap the shop name, then "Staff".
+
+**Expected:** The "Staff" screen lists "Demo Staff" with "Shop 1, 9000000002" under it. The owner is not in the list. "Add staff" is at the bottom.
+
+**Automated:** manual
+
+### SF-02 Staff have no way to the Staff screens
+**Who:** staff · **Priority:** P1 · **Kind:** security  
+**Before you start:** Signed in as staff 9000000002.
+
+1. On Home, tap the shop name and read the buttons.
+2. Builder: in the browser version, still as staff, open /staff/add, fill every box and tap "Save staff".
+
+**Expected:** Step 1: only "Sign out" and "Close"; no "Staff". Step 2: red "This login is not allowed to do that", and nobody is added.
+
+**Automated:** supabase/tests/staff.test.sql ('staff cannot add staff')
+
+### SF-03 Owner adds a staff member, who signs in
+**Who:** owner, then the new staff member · **Priority:** P1 · **Kind:** functional  
+**Before you start:** Signed in as owner. A second phone with the app, signed out.
+
+1. Open "Staff", then "Add staff".
+2. Type a name, mobile 9000000021, choose "Shop 2" and type the password new-staff-1.
+3. Tap "Save staff".
+4. On the second phone sign in with 9000000021 and new-staff-1.
+5. There, tap the shop name on Home.
+
+**Expected:** Step 3: back on the list, with the new name and "Shop 2, 9000000021". Step 4: Home opens on "Shop 2". Step 5: only "Shop 2" is offered, with no cost or profit anywhere.
+
+**Automated:** supabase/tests/staff.test.sql ('the owner can add staff')
+
+### SF-04 Add staff checks every box
+**Who:** owner · **Priority:** P2 · **Kind:** validation  
+**Before you start:** On "Add staff", everything empty.
+
+1. Tap "Save staff".
+2. Fill everything correctly, but with a password of 7 characters. Tap "Save staff".
+
+**Expected:** Step 1: "Fill this in", "Enter a 10-digit mobile number", "Choose the shop" and "Use 8 to 72 characters". Step 2: only "Use 8 to 72 characters" stays; nothing is saved.
+
+**Automated:** npm test ('passwords: 8 characters or more, and no more than 72 bytes')
+
+### SF-05 A number that already has a login is refused
+**Who:** owner · **Priority:** P1 · **Kind:** validation  
+**Before you start:** Signed in as owner.
+
+1. Open "Add staff" and fill it in with the mobile number 9000000002.
+2. Tap "Save staff".
+
+**Expected:** Red "This number already has a login. If you switched it off, open it in Staff and switch it on." Demo Staff keeps their name, shop and password.
+
+**Automated:** supabase/tests/staff.test.sql ('a number can have only one login')
+
+### SF-06 Adding staff with no internet, then again, saves once
+**Who:** owner · **Priority:** P2 · **Kind:** offline  
+**Before you start:** "Add staff" filled in correctly with an unused number.
+
+1. Turn airplane mode on and tap "Save staff".
+2. Turn airplane mode off and tap "Save staff" again.
+
+**Expected:** Step 1: "No internet connection. Tap save again. It will not be saved twice." Step 2: back on the list, with the person there once.
+
+**Automated:** supabase/tests/staff.test.sql ('the same save twice is fine')
+
+### SF-07 Owner sets a new password
+**Who:** owner and staff · **Priority:** P1 · **Kind:** functional  
+**Before you start:** Owner on one phone, Demo Staff signed in on another.
+
+1. Owner: open "Staff", then "Demo Staff". Type staff-new-2 under "New password" and tap "Set new password".
+2. On a third phone or browser, try to sign in as 9000000002 with demo-shop-1, then with staff-new-2.
+3. Look at the phone that was already signed in again after an hour.
+4. Afterwards set the password back to demo-shop-1.
+
+**Expected:** Step 1: "New password is set. They sign in with it from now on." Step 2: the old password is refused, the new one works. Step 3: it has gone back to Sign in (it can take up to an hour; to stop someone at once, switch the login off).
+
+**Automated:** supabase/tests/staff.test.sql ('the owner can set a staff password')
+
+### SF-08 Switching a login off stops it at once
+**Who:** owner and staff · **Priority:** P1 · **Kind:** security  
+**Before you start:** Owner on one phone, Demo Staff signed in on another, with a bill half made.
+
+1. Owner: open "Demo Staff", tap "Switch off this login" and then confirm.
+2. Staff phone: try to save the bill, then close and open the app.
+3. Owner: look at "Bills" for bills Demo Staff made.
+
+**Expected:** Step 1: the box asks "Switch off this login?"; afterwards the title shows "Switched off" and so does the list. Step 2: the bill is refused, then the app says "This login is not linked to a shop. Ask the shop owner to add you." Step 3: old bills are all still there.
+
+**Automated:** supabase/tests/staff.test.sql ('switched off, they see nothing')
+
+### SF-09 Switching a login on again
+**Who:** owner and staff · **Priority:** P1 · **Kind:** functional  
+**Before you start:** Demo Staff switched off (SF-08).
+
+1. Owner: open "Demo Staff" and tap "Switch on this login".
+2. Staff phone: close and open the app.
+
+**Expected:** Step 1: "Switched on", with no question asked. Step 2: Home opens on their shop, with the same password as before.
+
+**Automated:** supabase/tests/staff.test.sql ('switched on again, they see their shop')
+
+### SF-10 Moving staff to another shop, and a new name
+**Who:** owner and staff · **Priority:** P2 · **Kind:** functional  
+**Before you start:** Demo Staff signed in on a second phone.
+
+1. Owner: open "Demo Staff", change the name, choose "Shop 2" and tap "Save details".
+2. Staff phone: close and open the app.
+3. Put the name and "Shop 1" back.
+
+**Expected:** Step 1: "Saved". The mobile number is shown but cannot be changed. Step 2: Home shows "Shop 2" and only Shop 2 numbers. Bills made in Shop 1 stay in Shop 1.
+
+**Automated:** supabase/tests/staff.test.sql ('moved staff see only the new shop')
+
+### SF-11 Staff screens in Marathi, dark mode and larger text
+**Who:** owner · **Priority:** P3 · **Kind:** looks  
+**Before you start:** App in Marathi, phone in dark mode, largest font size.
+
+1. Open the staff list, "Add staff" and one person.
+
+**Expected:** All words are in Marathi, nothing is cut off, and every button can be reached by scrolling.
+
+**Automated:** manual

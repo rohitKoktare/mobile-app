@@ -10,7 +10,7 @@ import {
 } from './label.ts';
 import { addMonths, formatDay, todayInIndia } from './dates.ts';
 import { formatRupees, parseRupees } from './money.ts';
-import { toMobileNumber } from './phone.ts';
+import { isGoodPassword, toMobileNumber } from './phone.ts';
 import { purchaseTotals } from './purchase.ts';
 import { countOf } from './text.ts';
 
@@ -237,6 +237,14 @@ test('WhatsApp credit note text', () => {
   const mr = creditNoteMessage('mr', { ...note, dueLoweredPaise: 25000, refundPaise: 0, refundMethod: null, buyer: { name: 'Asha', gstin: null } });
   for (const part of ['क्रेडिट नोट S1/26-27/C0001', 'मूळ बिल S1/26-27/0002', 'Asha', 'तुमच्या उधारीतून कमी केले: ₹250']) assert.ok(mr.includes(part), part);
   assert.ok(!mr.includes('परत दिले'));
+});
+
+test('passwords: 8 characters or more, and no more than 72 bytes', () => {
+  assert.equal(isGoodPassword('1234567'), false);
+  assert.equal(isGoodPassword('12345678'), true);
+  assert.equal(isGoodPassword('a'.repeat(72)), true);
+  assert.equal(isGoodPassword('a'.repeat(73)), false);
+  assert.equal(isGoodPassword('प'.repeat(25)), false); // 3 bytes each
 });
 
 test('WhatsApp bill text', () => {

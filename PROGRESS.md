@@ -1,6 +1,6 @@
 # Progress
 
-Status as of 2026-12-31. Target: billing live in one shop within a month.
+Status as of 2027-01-01. Target: billing live in one shop within a month.
 
 This tracks what is built and tested, what is left, and where WhatsApp stands. For *how* things
 look and behave see [MOBILE-DESIGN.md](MOBILE-DESIGN.md); for the build order see the plan.
@@ -8,7 +8,7 @@ look and behave see [MOBILE-DESIGN.md](MOBILE-DESIGN.md); for the build order se
 ## Where we are
 Milestone 1 (stock) and most of milestone 2 (selling) are built and tested on the demo shop.
 The app reads the database directly and every save goes through its own atomic database function.
-Health right now: database tests 304 pass (11 files), unit tests 21 pass, lint clean, type-check clean.
+Health right now: database tests 338 pass (12 files), unit tests 22 pass, lint clean, type-check clean.
 Each screen below was checked in a browser; checks that write data run on a throwaway test business so
 the demo shop stays as it is. Latest round: vendor bill photos (camera or gallery, view and replace later),
 label making (PDF / PNG), and returns with credit notes. The round before (Stock sort and the Customer
@@ -33,6 +33,7 @@ report) is on `origin/master`.
 | Money (tab) | Cash summary (Today / This month: sold, cash in, UPI and card in, vendor payouts owner-only) + vendor dues. |
 | Vendor + Pay vendor | A vendor's balance, costed bills and payments, and paying a vendor (owner only). |
 | Settings | Owner only: business name + GSTIN, and each shop's name/address/phone (invoice code locked). |
+| Staff | Owner only: add a staff login, change name or shop, set a new password, switch a login off or on. |
 
 ## Done — the rules behind them
 - Every record carries the business, shop records carry the shop, and row-level security enforces both.
@@ -52,9 +53,7 @@ report) is on `origin/master`.
 **Still inside milestone 2 (before go-live)**
 - Thermal receipt printing at the counter — needs an Expo development build (does not work in Expo Go);
   Marathi on cheap thermal printers likely has to print as an image. Not started.
-- Staff management: add or switch off a staff login and reset a password. Today staff logins are made by
-  hand in the database; this needs a Supabase Edge Function (login accounts cannot be made from SQL).
-- Going live: hosted Supabase with backups, and an Android build through EAS (also needed for printing).
+- Going live: hosted Supabase with backups, the `staff` Edge Function (`npx supabase functions deploy staff`), and an Android build through EAS (also needed for printing).
 - A real-phone trial in one shop with both printers, then the other shops. Labels need one test print on
   the shop's label printer to confirm the size and that its scanner reads them.
 - Accountant sign-off on bill formats, HSN codes and used-phone tax treatment, and on credit notes
@@ -64,6 +63,8 @@ report) is on `origin/master`.
   limiting what the cancel gives back, or refusing it.
 
 **Known limits, accepted for now**
+- After a new password, a phone already signed in can go on for up to an hour. Switching the login off is instant.
+- An owner's own password cannot be changed in the app yet.
 - If Android closes the app while the camera or gallery is open (low memory), the photo and the Add stock
   list are lost and must be added again.
 - A transparent PNG chosen as a bill photo turns black where it was clear (bills are photos, so rare).
@@ -73,7 +74,7 @@ report) is on `origin/master`.
 **Dashboard (laptop) — not started**
 - `apps/dashboard` (React + Vite) does not exist yet.
 - Label printing is now in the phone app (PDF / PNG). The laptop can print those files for now.
-- Reports: sales, GST, profit. Staff management. CSV/Excel import of opening stock and dues.
+- Reports: sales, GST, profit. CSV/Excel import of opening stock and dues.
 
 **Milestone 3 (after go-live)**
 - Expenses, daily cash closing, stock transfer between shops, sales and profit reports.

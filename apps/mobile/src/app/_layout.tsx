@@ -93,6 +93,9 @@ function Screens() {
           <Stack.Screen name="vendors/pay" />
           <Stack.Screen name="settings/index" />
           <Stack.Screen name="settings/shop" />
+          <Stack.Screen name="staff/index" />
+          <Stack.Screen name="staff/add" />
+          <Stack.Screen name="staff/[id]" />
           <Stack.Screen name="purchase-costs/index" />
           <Stack.Screen name="purchase-costs/[id]" />
           <Stack.Screen name="purchases/[id]" />

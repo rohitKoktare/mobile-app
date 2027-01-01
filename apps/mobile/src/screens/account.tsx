@@ -64,6 +64,7 @@ export function Account() {
       </View>
       <View style={styles.actions}>
         {member.role === 'owner' && <Button label={t('set.open')} onPress={() => router.push('/settings')} />}
+        {member.role === 'owner' && <Button label={t('staff.title')} onPress={() => router.push('/staff')} />}
         <Button label={t('account.signOut')} onPress={signOut} />
         <Button label={t('account.close')} onPress={() => router.back()} />
       </View>
