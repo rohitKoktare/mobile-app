@@ -1,6 +1,6 @@
 # Progress
 
-Status as of 2027-01-01. Target: billing live in one shop within a month.
+Status as of 2027-01-02. Target: billing live in one shop within a month.
 
 This tracks what is built and tested, what is left, and where WhatsApp stands. For *how* things
 look and behave see [MOBILE-DESIGN.md](MOBILE-DESIGN.md); for the build order see the plan.
@@ -8,11 +8,12 @@ look and behave see [MOBILE-DESIGN.md](MOBILE-DESIGN.md); for the build order se
 ## Where we are
 Milestone 1 (stock) and most of milestone 2 (selling) are built and tested on the demo shop.
 The app reads the database directly and every save goes through its own atomic database function.
-Health right now: database tests 338 pass (12 files), unit tests 22 pass, lint clean, type-check clean.
+Health right now: database tests 346 pass (13 files), unit tests 22 pass, lint clean, type-check clean.
 Each screen below was checked in a browser; checks that write data run on a throwaway test business so
-the demo shop stays as it is. Latest round: vendor bill photos (camera or gallery, view and replace later),
-label making (PDF / PNG), and returns with credit notes. The round before (Stock sort and the Customer
-report) is on `origin/master`.
+the demo shop stays as it is. Latest round: getting ready for the live server. The app is named Jai Ganesh with its own
+icon, the Android build is set up, a cancel that would leave a customer below zero is refused, and
+[GO-LIVE.md](GO-LIVE.md) walks through the free live setup, the first owner login and weekly backups.
+Before that: staff management, vendor bill photos, label making, and returns with credit notes.
 
 ## Done — screens
 | Screen | What it does |
@@ -46,21 +47,22 @@ report) is on `origin/master`.
 - Bills are cancelled, never deleted; invoice numbers run in sequence per shop per financial year.
 - A return is one function: credit note, stock back, due lowered first, then money back. Credit notes are
   never changed or deleted; the GST given back on a line adds up exactly to what the bill charged.
-- No cancel once something came back, and cancel only in the bill's own month.
+- No cancel once something came back, or once the customer has paid towards the bill since (Return items
+  pays that money back instead), and cancel only in the bill's own month.
 - English and Marathi throughout; larger text, safe areas, light and dark mode.
 
 ## Pending
 **Still inside milestone 2 (before go-live)**
 - Thermal receipt printing at the counter — needs an Expo development build (does not work in Expo Go);
   Marathi on cheap thermal printers likely has to print as an image. Not started.
-- Going live: hosted Supabase with backups, the `staff` Edge Function (`npx supabase functions deploy staff`), and an Android build through EAS (also needed for printing).
+- Going live: every step is in [GO-LIVE.md](GO-LIVE.md) (Supabase in Mumbai, the staff function, the first
+  owner, the APK through Expo, weekly backups). Needs your Supabase and Expo accounts. The first cloud
+  build has not been tried yet, so it may need a fix or two.
 - A real-phone trial in one shop with both printers, then the other shops. Labels need one test print on
   the shop's label printer to confirm the size and that its scanner reads them.
 - Accountant sign-off on bill formats, HSN codes and used-phone tax treatment, and on credit notes
   (a B2B credit note may need an e-invoice IRN above ₹5 crore turnover; a month with only returns can make
   the B2C total negative).
-- Cancelling a bill after a later Take payment can leave the customer's balance below zero; to be fixed by
-  limiting what the cancel gives back, or refusing it.
 
 **Known limits, accepted for now**
 - After a new password, a phone already signed in can go on for up to an hour. Switching the login off is instant.

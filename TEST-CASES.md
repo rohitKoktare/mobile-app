@@ -23,7 +23,7 @@ development build), against the demo shop on the builder's laptop.
 | [Sign in, account, roles and app-wide behaviour](#gen-sign-in-account-roles-and-app-wide-behaviour) | GEN-… | 49 | 15 | 24 | 10 |
 | [Home, Money, vendors and Pay vendor](#hmv-home-money-vendors-and-pay-vendor) | HMV-… | 44 | 19 | 20 | 5 |
 | [New bill](#nb-new-bill) | NB-… | 50 | 26 | 19 | 5 |
-| [Bills: view, WhatsApp, cancel](#bl-bills-view-whatsapp-cancel) | BL-… | 32 | 19 | 8 | 5 |
+| [Bills: view, WhatsApp, cancel](#bl-bills-view-whatsapp-cancel) | BL-… | 33 | 20 | 8 | 5 |
 | [Returns and credit notes](#rt-returns-and-credit-notes) | RT-… | 14 | 7 | 5 | 2 |
 | [Add stock, purchase costs, vendor bills and bill photos](#as-add-stock-purchase-costs-vendor-bills-and-bill-photos) | AS-… | 48 | 20 | 20 | 8 |
 | [Stock tab and item screen](#st-stock-tab-and-item-screen) | ST-… | 44 | 20 | 19 | 5 |
@@ -31,9 +31,9 @@ development build), against the demo shop on the builder's laptop.
 | [Customers, Take payment and the Customer report](#cu-customers-take-payment-and-the-customer-report) | CU-… | 44 | 17 | 19 | 8 |
 | [Settings](#se-settings) | SE-… | 37 | 16 | 10 | 11 |
 | [Staff](#sf-staff) | SF-… | 11 | 7 | 3 | 1 |
-| **All** | | **389** | **171** | **154** | **64** |
+| **All** | | **390** | **172** | **154** | **64** |
 
-**Smoke test (all P1):** GEN-01, GEN-02, GEN-06, GEN-12, GEN-16, GEN-18, GEN-23, GEN-24, GEN-25, GEN-28, GEN-29, GEN-44, GEN-X01, GEN-X02, GEN-X03, HMV-01, HMV-02, HMV-03, HMV-04, HMV-05, HMV-07, HMV-13, HMV-14, HMV-15, HMV-16, HMV-20, HMV-22, HMV-25, HMV-26, HMV-27, HMV-28, HMV-29, HMV-30, HMV-33, NB-01, NB-02, NB-03, NB-04, NB-05, NB-11, NB-12, NB-13, NB-14, NB-15, NB-16, NB-18, NB-19, NB-20, NB-22, NB-23, NB-24, NB-25, NB-27, NB-33, NB-34, NB-35, NB-36, NB-37, NB-38, NB-41, BL-01, BL-02, BL-03, BL-04, BL-05, BL-06, BL-07, BL-09, BL-11, BL-12, BL-13, BL-14, BL-15, BL-16, BL-17, BL-18, BL-19, BL-20, BL-21, RT-01, RT-02, RT-03, RT-04, RT-06, RT-11, RT-12, AS-01, AS-02, AS-03, AS-05, AS-06, AS-07, AS-08, AS-09, AS-11, AS-14, AS-18, AS-19, AS-20, AS-22, AS-23, AS-24, AS-25, AS-27, AS-28, AS-X03, ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, ST-07, ST-09, ST-10, ST-14, ST-16, ST-17, ST-19, ST-20, ST-21, ST-22, ST-23, ST-24, ST-25, ST-26, LB-01, LB-02, LB-03, LB-04, LB-12, CU-01, CU-02, CU-03, CU-06, CU-13, CU-14, CU-15, CU-16, CU-17, CU-18, CU-21, CU-22, CU-27, CU-29, CU-30, CU-34, CU-37, SE-01, SE-02, SE-04, SE-05, SE-07, SE-08, SE-11, SE-12, SE-14, SE-15, SE-17, SE-18, SE-21, SE-22, SE-28, SE-29, SF-01, SF-02, SF-03, SF-05, SF-07, SF-08, SF-09.
+**Smoke test (all P1):** GEN-01, GEN-02, GEN-06, GEN-12, GEN-16, GEN-18, GEN-23, GEN-24, GEN-25, GEN-28, GEN-29, GEN-44, GEN-X01, GEN-X02, GEN-X03, HMV-01, HMV-02, HMV-03, HMV-04, HMV-05, HMV-07, HMV-13, HMV-14, HMV-15, HMV-16, HMV-20, HMV-22, HMV-25, HMV-26, HMV-27, HMV-28, HMV-29, HMV-30, HMV-33, NB-01, NB-02, NB-03, NB-04, NB-05, NB-11, NB-12, NB-13, NB-14, NB-15, NB-16, NB-18, NB-19, NB-20, NB-22, NB-23, NB-24, NB-25, NB-27, NB-33, NB-34, NB-35, NB-36, NB-37, NB-38, NB-41, BL-01, BL-02, BL-03, BL-04, BL-05, BL-06, BL-07, BL-09, BL-11, BL-12, BL-13, BL-14, BL-15, BL-16, BL-17, BL-18, BL-19, BL-20, BL-21, BL-33, RT-01, RT-02, RT-03, RT-04, RT-06, RT-11, RT-12, AS-01, AS-02, AS-03, AS-05, AS-06, AS-07, AS-08, AS-09, AS-11, AS-14, AS-18, AS-19, AS-20, AS-22, AS-23, AS-24, AS-25, AS-27, AS-28, AS-X03, ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, ST-07, ST-09, ST-10, ST-14, ST-16, ST-17, ST-19, ST-20, ST-21, ST-22, ST-23, ST-24, ST-25, ST-26, LB-01, LB-02, LB-03, LB-04, LB-12, CU-01, CU-02, CU-03, CU-06, CU-13, CU-14, CU-15, CU-16, CU-17, CU-18, CU-21, CU-22, CU-27, CU-29, CU-30, CU-34, CU-37, SE-01, SE-02, SE-04, SE-05, SE-07, SE-08, SE-11, SE-12, SE-14, SE-15, SE-17, SE-18, SE-21, SE-22, SE-28, SE-29, SF-01, SF-02, SF-03, SF-05, SF-07, SF-08, SF-09.
 
 ## GEN Sign in, account, roles and app-wide behaviour
 
@@ -2383,6 +2383,18 @@ development build), against the demo shop on the builder's laptop.
 **Expected:** 'Saved' appears after each save. The first line of the text reads '*Demo Mobiles Pune*, Shop 1'. The message is written when you tap, so older bills also show the new name. After restoring, it reads '*Demo Mobiles*, Shop 1' again.
 
 **Automated:** manual
+
+### BL-33 Cancel is refused once the customer has paid towards the bill
+**Who:** owner · **Priority:** P1 · **Kind:** data  
+**Before you start:** Signed in as owner. A new ₹300 bill made today for one customer: ₹100 cash and ₹200 pending. That customer owes nothing else in this shop.
+
+1. Open the customer and use Take payment for ₹100 cash.
+2. Open the bill and tap "Cancel this bill", then confirm.
+3. Tap "Return items" on the same bill and take everything back.
+
+**Expected:** Step 2: red "The customer has paid towards this bill since, so it cannot be cancelled. Use Return items, which pays the money back." The bill, stock and the customer's ₹100 balance do not change. Step 3: choose Cash to pay back. The credit note for ₹300 takes the ₹100 still owed off the balance and pays ₹200 back (the ₹100 at the counter and the ₹100 paid later); the balance is ₹0, never below.
+
+**Automated:** supabase/tests/cancel.test.sql ('part paid since: cancel is refused')
 
 ## RT Returns and credit notes
 

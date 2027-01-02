@@ -24,6 +24,7 @@ Laptop dashboard: reports, label printing, staff.
 - `npm run db:start` / `npm run db:stop`: local database (Docker must be running). `npm run db:reset`: reload the demo shop.
 - `npm run mobile`: start the app. `npm run db:test` and `npm test`: tests.
 - After changing the database: `npm run db:reset`, `npm run db:types`, `npm run db:test`.
+- Going live (free Supabase + Expo APK, first owner, backups): see GO-LIVE.md.
 - Demo logins, local only: 9000000001 (owner), 9000000002 (staff, Shop 1), password `demo-shop-1`.
 
 ## Business rules
@@ -47,7 +48,8 @@ Laptop dashboard: reports, label printing, staff.
 - Credit notes have their own numbers per shop per financial year (`S1/26-27/C0001`) and are never changed
   or deleted. GST per line is what the bill charged minus what it would charge for what is kept
   (`returnTotals` = `create_return`).
-- No cancel after a return, and no return after a cancel. Cancel only in the bill's own month.
+- No cancel after a return, and no return after a cancel. Cancel only in the bill's own month, and not once
+  the customer has paid towards the bill since (the shop would owe them with nothing paid back).
 - WhatsApp is tap-to-send with a `wa.me` link. Promotions only with recorded consent.
 
 ## App rules

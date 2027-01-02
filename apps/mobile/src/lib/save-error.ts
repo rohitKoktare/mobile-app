@@ -26,6 +26,7 @@ const known: Record<string, TextKey> = {
   too_late: 'error.tooLate',
   has_returns: 'error.hasReturns',
   use_return: 'error.useReturn',
+  paid_later: 'error.paidLater',
   ask_owner: 'bill.askOwner',
   no_items: 'ret.pickOne',
   bad_reason: 'ret.pickReason',

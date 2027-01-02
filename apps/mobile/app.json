@@ -1,16 +1,18 @@
 {
   "expo": {
     "name": "Jai Ganesh",
-    "slug": "mobile",
+    "slug": "jai-ganesh",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "mobileshop",
+    "scheme": "jaiganesh",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.jaiganesh.shop",
       "useCocoaPods": false
     },
     "android": {
+      "package": "com.jaiganesh.shop",
       "adaptiveIcon": {
         "backgroundColor": "#152573",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

@@ -251,6 +251,7 @@ const en = {
   'error.tooLate': 'Too late for a GST credit note on this bill. Ask your accountant.',
   'error.hasReturns': 'Items from this bill came back, so it cannot be cancelled. Return the rest instead.',
   'error.useReturn': 'This bill is from an earlier month, so it cannot be cancelled. Use Return items instead.',
+  'error.paidLater': 'The customer has paid towards this bill since, so it cannot be cancelled. Use Return items, which pays the money back.',
 
   'error.required': 'Fill this in',
   'error.badPrice': 'Enter an amount in rupees',
@@ -744,6 +745,7 @@ const mr: Record<TextKey, string> = {
   'error.tooLate': 'या बिलावर GST क्रेडिट नोटची मुदत संपली. अकाउंटंटना विचारा.',
   'error.hasReturns': 'या बिलातील वस्तू परत आल्या आहेत, म्हणून ते रद्द करता येत नाही. उरलेल्या वस्तू परत घ्या.',
   'error.useReturn': 'हे बिल मागच्या महिन्याचे आहे, म्हणून रद्द करता येत नाही. त्याऐवजी वस्तू परत घ्या.',
+  'error.paidLater': 'ग्राहकाने या बिलासाठी नंतर पैसे दिले आहेत, म्हणून ते रद्द करता येत नाही. वस्तू परत घ्या, त्यात पैसे परत दिले जातात.',
 
   'error.required': 'हे भरा',
   'error.badPrice': 'रक्कम रुपयांमध्ये टाका',
