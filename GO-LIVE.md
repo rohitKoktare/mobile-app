@@ -25,10 +25,11 @@ one says what you should see. Nothing here needs a paid plan.
 ```
 npx supabase login
 npx supabase link --project-ref <your project ref>
-npx supabase db push
+npx supabase db push --remote
 npx supabase functions deploy staff
 ```
-- `db push` lists the migrations it will apply; say yes. It asks for the database password.
+- Keep `--remote`: without it, `db push` only updates the database on this laptop.
+- `db push` lists the migrations it will apply; say yes. It may ask for the database password.
 - **Never add `--include-seed`.** The demo shop's logins and password are public in this repository.
 - Check: **Table Editor** shows the tables, empty. **Edge Functions** lists `staff`. **Storage** lists the
   private bucket `vendor-bills`.
@@ -56,7 +57,7 @@ npx eas-cli@latest build --platform android --profile production
 asked, and install. Sign in with the owner login; then add staff from the app (shop name on Home > Staff).
 
 **Later changes:** each change to the app needs a new build and a new install (about 15 a period for free).
-Changes to the database go out with `npx supabase db push`, without a new build.
+Changes to the database go out with `npx supabase db push --remote`, without a new build.
 
 **Google Play (optional):** a one-time fee, then a closed test with 12 testers for 14 days before the
 public listing. Build with `--profile play-store` for the `.aab` file Play wants.
