@@ -56,6 +56,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "dd358965-be4b-403b-b249-61ace1284613"
+      }
+    },
+    "owner": "rohitkoktare"
   }
 }
