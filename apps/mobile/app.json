@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Mobile Shop",
+    "name": "Jai Ganesh",
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,15 +8,13 @@
     "scheme": "mobileshop",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
       "useCocoaPods": false
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E7F0FA",
+        "backgroundColor": "#152573",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundImage": "./assets/images/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -29,9 +27,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#3A72AD",
+          "backgroundColor": "#152573",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200
         }
       ],
       "expo-sqlite",

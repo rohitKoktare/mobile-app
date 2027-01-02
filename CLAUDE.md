@@ -1,4 +1,4 @@
-# Mobile shop app (name to be decided)
+# Jai Ganesh: mobile shop app
 
 ## What it does
 Runs a mobile phone and accessories business with more than one shop: stock, scan-to-bill
