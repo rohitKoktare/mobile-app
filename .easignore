@@ -1,0 +1,28 @@
+# What Expo leaves out of the upload for a build. While this file exists Expo reads it
+# instead of .gitignore, so anything secret or generated has to be listed here too.
+node_modules/
+dist/
+web-build/
+backups/
+.expo/
+.kotlin/
+expo-env.d.ts
+
+# Secrets and keys. The live server's address comes from the Expo project's own variables.
+.env
+.env.*
+!.env.example
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# AI helper files. They hold shortcuts (symlinks) that Windows cannot copy.
+.agents/
+.claude/
+
+# Local database state
+supabase/.temp/
+supabase/.branches/
